@@ -5,7 +5,7 @@ a Quality Bar of testable rules, recipes that keep bold styles accessible, and n
 
 - What it is and how it works: https://whata.design/skill/
 - The library it is built on: https://whata.design/library/
-- Version: 2026-11-17 (a18c4fa)
+- Version: 2026-12-03 (33e4eba)
 
 ## Install
 
@@ -33,7 +33,12 @@ Other agents: point them at `SKILL.md` and let them read `references/` as the st
 - `references/recipes/`: stylish looks that pass the rules.
 - `references/principles.md`, `taxonomy.md`, `trends.md`, `GUIDE.md` and `guide.json` (everything in one file, for tools).
 
-The MCP server (live library search, measured sections and a browser reviewer) is not public yet: https://whata.design/mcp/
+The MCP server (the live library, measured sections with their markup, rules and recipes as tools) is hosted and free with a key:
+https://whata.design/mcp/. With Claude Code:
+
+```bash
+claude mcp add --transport http whata https://mcp.whata.design/mcp --header "Authorization: Bearer <your key>"
+```
 
 ## Licence
 

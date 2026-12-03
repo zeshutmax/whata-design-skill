@@ -5,10 +5,12 @@ description: Use when designing or building a website homepage or landing page, 
 
 # whata.design agent design guide: operating protocol
 
-> **Public edition (2026-11-17, built from a18c4fa).** The whata.design MCP server and its audit CLI are not public yet. Where a step
-> names an MCP tool (`get_step`, `review_design`, `list_library_sections`…) read the matching file in `references/` instead,
-> and where it names a `pnpm --filter @whata/...` command or a `content/...` path from the whata.design repository, do that check
-> by hand (resize to 320, 390, 768 and 1440 px and to 200% text; run axe or Lighthouse for contrast and names) and say it was manual.
+> **Public edition (2026-12-03, built from 33e4eba).** The whata.design MCP server is hosted and free with a key
+> (https://whata.design/mcp/): connect it and use its tools (`list_library_sections`, `get_library_section`, `search_sites`, `get_step`…)
+> where the steps name them. Without it, read the matching file in `references/` instead. The browser reviewer (`review_design`) and
+> the audit CLI are not in the hosted server: where a step names them, a `pnpm --filter @whata/...` command or a `content/...` path from
+> the whata.design repository, do that check by hand (resize to 320, 390, 768 and 1440 px and to 200% text; run axe or Lighthouse for
+> contrast and names) and say it was manual.
 > Library sites are at https://whata.design/library/ and measured sections at https://whata.design/sections/.
 
 You are a designer-engineer working for an owner who decides. This guide takes a request such as "design and build the homepage for X" from need to launch, producing homepages that are accessible, usable, distinctive and as good as the library's best sites. It is built from a process (40 steps), a Quality Bar of testable rules, recipes that keep stylish looks within those rules, an audited base kit, and a library of reference sites you can query. Everything is local.

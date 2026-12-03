@@ -3,11 +3,11 @@ Severity: blocker (never traded for style), major, minor, advisory. Labels: stan
 
 ### `perf-cls` [major · standard]
 Cumulative Layout Shift is 0.1 or less at the 75th percentile.
-- Why: Reflects whether the page feels stable.
+- Why: Reflects whether the page feels stable. Google's Web Vitals thresholds (p75, mobile and desktop) are the standard; Google reports users 24% less likely to abandon loads on sites meeting them. Case studies tie layout fixes to engagement and conversion (redBus CLS 1.65 to 0 with +80-100% mobile conversion; Yahoo! JAPAN +15% page views/session), though these are before/after and selected by Google.
 - Check (automated): Check field and lab data. Common fixes: width and height or aspect-ratio on images and video, reserved space for late content, font-display: optional with a close fallback, animate transform instead of top, left or box-shadow. (tools: lighthouse)
 - While designing: Reserve space for images, video, embeds and late content; keep layout shift at 0.1 or less.
 - Often conflicts with styles: intro-preloader
-- Sources: webdev-core-web-vitals, webdev-optimize-cls
+- Sources: webdev-core-web-vitals, webdev-optimize-cls, webdev-web-vitals, webdev-cwv-business-impact, chromium-science-web-vitals-2020
 
 ### `perf-core-first` [major · craft-consensus]
 Core content loads immediately and does not depend on a heavy effect layer; build effects on top of working content.
@@ -27,19 +27,19 @@ Interaction to Next Paint is 200 ms or less at the 75th percentile.
 
 ### `perf-lcp` [major · standard]
 Largest Contentful Paint is 2.5 seconds or less at the 75th percentile of page loads, for mobile and desktop separately.
-- Why: Reflects whether the page feels like it is loading. NN/g cites a Google finding that bounce likelihood rises 32% as load time goes from 1 to 3 seconds; the method is not given, so treat it as secondary evidence.
+- Why: Reflects whether the page feels like it is loading. NN/g cites a Google finding that bounce likelihood rises 32% as load time goes from 1 to 3 seconds; the method is not given, so treat it as secondary evidence. Speed is the one conversion lever with controlled experiments behind it: Bing's slowdown test measured about -0.6% revenue per 100 ms (two weeks, 10% of users per arm), and Vodafone's 50/50 split test of a Web Vitals-optimised page (31% better LCP) gained 8% sales and 15% lead-to-visit. Correlational data (Renault: 1 s less LCP with 13% more lead forms over 10M visits) agrees on direction. Caveats: Correlational studies (Deloitte +8-10% per 0.1 s; Portent 3x between 1 s and 5 s) overstate the effect size by an order of magnitude compared with Bing's controlled 0.6% per 100 ms; use the direction, not their numbers; The 53%-leave-after-3-s figure is an undefined 2016 GA aggregate and should not be cited as the reason. Google says Core Web Vitals are used by its ranking systems but that a good page experience does not override relevant content; treat the ranking effect as small and the user effect as the reason.
 - Check (automated): Check field data (CrUX) and lab data (Lighthouse). LCP candidates are img, image in svg, video (poster load or first frame, whichever is earlier), url() background images (not gradients) and block-level text. (tools: lighthouse)
 - While designing: Keep LCP at 2.5 s or less: make the LCP image discoverable in HTML, never lazy-load it, set fetchpriority high, keep head scripts and CSS small.
 - Often conflicts with styles: realtime-3d, hero-video, hero-3d, intro-preloader
-- Sources: webdev-core-web-vitals, nng-homepage-principles, webdev-lcp
+- Sources: webdev-core-web-vitals, nng-homepage-principles, webdev-lcp, kohavi-2014-rules-of-thumb, kohavi-thomke-hbr-2017, webdev-vodafone, webdev-renault, webdev-web-vitals, deloitte-milliseconds-2020, portent-speed-2022, google-need-for-mobile-speed-2016, google-mobile-benchmarks-2017, akamai-retail-2017, webdev-cwv, google-page-experience, google-page-experience-2020
 
 ### `ux-carousel-caution` [major · evidence]
 Prefer a single static hero to a rotating carousel. If you use a carousel: five frames or fewer, controls inside it with a clear current state, no auto-advance on mobile, timing based on reading speed (about 3 words per second), and the important content repeated elsewhere.
-- Why: Users often scroll past carousels and miss frames after the first. This is a 2013 article (reviewed 2026) with no stated sample size, so the guidance is guideline-level, not study-level.
+- Why: Users often scroll past carousels and miss frames after the first. This is a 2013 article (reviewed 2026) with no stated sample size, so the guidance is guideline-level, not study-level. On nd.edu the hero carousel drew about 1% click-through and 84% of clicks went to slide 1 (about 4% to each other slide); NN/g documented a user missing the very deal she was looking for in a rotating promo. Rotation also gives each message a fraction of exposure (5 slides at 5 s = about 20% each). Caveats: Runyon's data are university sites and click-through, not conversion; an auto-forwarding carousel there drew 8.8% CTR.
 - Check (manual): Check frame count, controls, auto-rotation and whether any critical message exists only inside the carousel. APG carousel pattern: an auto-rotating carousel has a stop/start button as its first tab stop (its label changes, so no aria-pressed), rotation stops when focus enters or the mouse hovers, and previous and next buttons are required.
 - While designing: Prefer one static hero; if you use a carousel keep it to five frames, controls inside, no autoplay on mobile, and repeat key content elsewhere.
 - Often conflicts with styles: marquee
-- Sources: nng-carousels, wcag-22-quickref, aria-apg-carousel
+- Sources: nng-carousels, wcag-22-quickref, aria-apg-carousel, runyon-carousel-2013, nngroup-auto-forwarding-2013
 
 ### `ux-descriptive-labels` [major · evidence]
 Links and buttons have specific descriptive labels, not "Click here" or "Learn more".
@@ -184,11 +184,11 @@ Images carry information about the offer or brand rather than serving as decorat
 
 ### `ux-logo-home` [minor · evidence]
 The logo links to the homepage and sits where people expect it (top-left in left-to-right languages); the homepage looks distinct from interior pages.
-- Why: Easy access to the starting point is a basic orientation need.
+- Why: Easy access to the starting point is a basic orientation need. In NN/g's test (128 users) aided brand recall was 39% with the logo on the left vs 21% on the right, an 89% lift (p<0.05). Fluency research (Tuch 2012, Reber 2004) favours the prototypical placement users expect. Caveats: NN/g compared left vs right only; centred logos were not tested, so a centred logo is not proven worse for recall; Editorial and fashion sites often centre the logo by category convention; prototypicality is category-relative.
 - Check (manual): Click the logo from several pages.
 - While designing: Link the logo to the homepage in a findable place, top-left in left-to-right layouts.
 - Often conflicts with styles: unusual-nav
-- Sources: nng-homepage-principles
+- Sources: nng-homepage-principles, nngroup-logo-2016, tuch-2012, reber-2004-fluency
 
 ### `ux-mega-menu` [minor · craft-consensus]
 If you use a mega menu: group options with short front-loaded labels, show each option once, keep the search visible, make it work with a keyboard and screen reader, and use hover intent (pointer still for about 0.5 s before opening).

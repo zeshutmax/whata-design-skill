@@ -194,7 +194,9 @@ Steps: need-goal, need-audience, need-jobs, brief-write, brief-success, brief-re
 
 # Rule groups
 - accessibility: 51 rules
+- brand: 21 rules
 - components: 59 rules
+- conversion: 19 rules
 - copy: 36 rules
 - craft: 42 rules
 - distinct: 27 rules
@@ -693,7 +695,7 @@ Rules to satisfy: `distinct-swap-test` (read them with get_guidelines or rules/*
 **Output artifact:** reference-notes -> `design/03-references/reference-notes.md`
 ## Procedure
 1. Pick the 6 to 10 most useful references. For each call get_site and read its style record, palette roles, fonts, tags and audit.
-2. Get the numbers before the impressions: get_craft with the slugs gives each site's scale contrast (headline over body), type scale step, section whitespace in body units, lead-object share of the first screen and motion timing, and the library's quartiles. Write them in the notes; they are what makes a page feel agency-grade, and compare_to_library checks your concepts against them later.
+2. Get the numbers before the impressions: get_craft with the slugs gives each site's scale contrast (headline over body), type scale step, section whitespace in body units, lead-object share of the first screen and motion timing, and the library's quartiles. Write them in the notes; they are what makes a page feel agency-grade, and compare_to_library checks your concepts later. It measures the anchors again with the code that measures your page, so its whitespace, lead-object and motion numbers differ from these: judge a concept by its output, not by these numbers.
 3. Annotate: page skeleton and section order, hero type, navigation, type scale and pairing, color roles and contrast, motion (what, when, how long), copy approach (headline structure, proof, CTA wording).
 4. Write a 'why it works' sentence for each notable move and the reusable principle behind it. For motion use phases: trigger, start, move, settle. [Craft]
 5. Use compare for two to four references that look alike on the surface to find what actually differs.
@@ -1832,7 +1834,7 @@ Need > brief > directions > decision > result > lessons.
 
 # BLOCKER RULES
 
-# Blocker rules (35)
+# Blocker rules (37)
 Zero of these may fail before anything is called done.
 
 ### `a11y-accessible-auth` [blocker · standard]
@@ -2095,6 +2097,13 @@ Content still works when users override line height, paragraph, letter and word 
 - While designing: Do not clip text in fixed-height containers; test with line height 1.5, letter spacing 0.12em, word spacing 0.16em.
 - Sources: wcag-22-quickref
 
+### `brand-server-rendered-content` [blocker · evidence]
+The initial HTML response (before any JavaScript runs) contains the brand name, the h1, the hero description, primary navigation links, the main body copy and the JSON-LD.
+- Why: Vercel/MERJ: none of the major AI crawlers (GPTBot, ClaudeBot, PerplexityBot) render JavaScript; ChatGPT and Claude fetch JS files (11.50% and 23.84% of fetches) without executing them. Only Gemini, via Googlebot, renders. Client-only content is invisible to most answer engines. Caveats: Vercel's data is from late 2024; crawler capabilities can change, but no engine has documented JS rendering since.
+- Check (automated): curl the page with a GPTBot user agent and no JS; assert the raw HTML contains the site name, the h1 text, hero paragraph, nav hrefs and the application/ld+json blocks found in the rendered DOM. (tools: curl, playwright (rendered DOM for comparison))
+- While designing: Render all content and metadata on the server (SSG/SSR); use client JavaScript only for enhancement.
+- Sources: vercel-ai-crawler-2024, google-ai-features, ahrefs-ai-overlap-2025
+
 ### `comp-dialog-focus` [blocker · standard]
 Opening a modal dialog moves focus into it, Tab and Shift+Tab cycle only within it, Escape closes it, a visible close or Cancel button exists, and closing returns focus to the control that opened it (or to a logical next target if that control is gone).
 - Why: These are the APG keyboard and focus rules for modal dialogs; the close button is 'strongly recommended' there. Initial focus guidance: first focusable by default; a static start element for long or structured content; least destructive action for irreversible steps.
@@ -2102,6 +2111,13 @@ Opening a modal dialog moves focus into it, Tab and Shift+Tab cycle only within 
 - While designing: On open focus the first control (or the start of long content), trap Tab, wire Escape and a visible Close button, and restore focus to the opener on close.
 - Often conflicts with styles: glassmorphism, interactive-art
 - Sources: apg-dialog-modal, wcag-22-quickref
+
+### `conv-no-fake-urgency` [blocker · standard]
+The page has no countdown timer, 'only N left', 'N people viewing' or 'offer ends soon' message unless it reflects a real deadline or stock level from data, and no timer resets on reload or for a new visitor.
+- Why: Falsely claiming limited-time availability to force a decision is banned outright in the EU (UCPD Annex I point 7) and UK (DMCC Act 2024 Sch. 20 para 7). The EU's 2023 sweep found fake countdown timers on 42 of 399 shops checked. Luguri & Strahilevitz (1,963 US adults) show such pressure tactics do raise acceptance (11.3% control vs 25.8% mild vs 41.9% aggressive dark patterns), which is why regulators target them. Caveats: Real launch dates, real cohort caps and real sale end dates are lawful and can be shown; DSA Art. 25 applies to online platforms; ordinary company sites are covered by the UCPD and national law.
+- Check (hybrid): Search the DOM and scripts for countdown/timer/stock/viewers widgets; reload in a fresh profile and confirm any timer shows the same end time; ask the owner for the data source behind each scarcity claim. (tools: playwright, manual-review)
+- While designing: If the brief gives a real deadline, show the fixed date in text ('Founders' price until 31 January'); otherwise build no timer or scarcity badge.
+- Sources: eu-ucpd-annex-i, uk-dmcc-2024-sch20, ec-dark-patterns-sweep-2023, luguri-strahilevitz-2021, eu-dsa-art-25
 
 
 
@@ -2168,10 +2184,18 @@ Opening a modal dialog moves focus into it, Tab and Shift+Tab cycle only within 
 - [blocker] `a11y-name-role-value`: Use native elements; give custom controls a name, role and state; label icon-only buttons.
 - [blocker] `a11y-status-messages`: Announce success, error and progress messages through a live region without moving focus.
 
+## brand / ai-visibility
+- [blocker] `brand-server-rendered-content`: Render all content and metadata on the server (SSG/SSR); use client JavaScript only for enhancement.
+- [major] `brand-ai-crawlers-deliberate`: Write robots.txt to allow the search and retrieval bots explicitly and decide training bots separately, with a comment naming the choice.
+
 ## components / Modal dialog
 - [blocker] `comp-dialog-focus`: On open focus the first control (or the start of long content), trap Tab, wire Escape and a visible Close button, and restore focus to the opener on close.
 - [major] `comp-dialog-semantics`: Build modals with a titled dialog element or role=dialog plus aria-labelledby, and keep all its controls inside it.
 - [major] `comp-dialog-truly-modal`: Make the background inert and dimmed whenever the dialog is modal; for popovers that leave the page usable, do not set aria-modal.
+
+## conversion / dark-patterns
+- [blocker] `conv-no-fake-urgency`: If the brief gives a real deadline, show the fixed date in text ('Founders' price until 31 January'); otherwise build no timer or scarcity badge.
+- [major] `conv-neutral-decline-no-preselection`: Leave every opt-in unchecked, write the decline as 'No thanks', and give it the same size as the accept option.
 
 ## components / Cognitive accessibility: memory
 - [major] `a11y-coga-allow-paste-autofill`: Never block paste on inputs and set autocomplete tokens on every credential and contact field.
@@ -2185,6 +2209,20 @@ Opening a modal dialog moves focus into it, Tab and Shift+Tab cycle only within 
 
 ## components / Status messages
 - [major] `a11y-status-role-choice`: Default to role=status; use role=alert only for errors the user must act on now.
+
+## brand / distinctive-assets
+- [major] `brand-asset-set-declared`: Pick one to three brand assets, write them into the direction file, and repeat each one, unchanged, in the hero and at least two later sections.
+
+## brand / consistency
+- [major] `brand-assets-consistent-everywhere`: Define brand colours, logo and display font once as tokens and reference only those tokens; reuse the same mark file for logo, favicon, Organization logo and share image.
+
+## brand / search-identity
+- [major] `brand-name-consistent-everywhere`: Choose one site name string and use it verbatim in WebSite JSON-LD, og:site_name, every title's brand suffix, the logo's accessible name and the footer.
+- [major] `brand-organization-structured-data`: Add Organization JSON-LD with name, url, a 112 px-plus logo that reads on white, and sameAs links to the brand's official profiles.
+- [major] `brand-website-structured-data`: Add a single WebSite JSON-LD block to the root page with name, url and alternateName (ending with the lowercase domain).
+
+## brand / trust
+- [major] `brand-who-is-responsible`: Link an About page that names the people or company behind the site and a working contact route from every page's header or footer.
 
 ## components / Accordion / collapsible sections
 - [major] `comp-accordion-markup`: Write accordions as h3 > button[aria-expanded] followed by a div that gets the hidden attribute when collapsed; if content must show without JS, ship plain h3 + div and let the script add the button and the hidden state.
@@ -2238,6 +2276,15 @@ Opening a modal dialog moves focus into it, Tab and Shift+Tab cycle only within 
 
 ## components / Tooltips and toggletips
 - [major] `comp-tooltip-not-sole-label-no-interactive`: Prefer visible labels; if a tooltip is unavoidable, trigger on hover and focus, allow Escape, and keep it text only.
+
+## conversion / above-the-fold
+- [major] `conv-first-screen-says-what-and-next`: Size the hero so H1, one-line subhead and the primary button fit inside 667 px tall on mobile, and put any big visual below or beside them, never above.
+
+## conversion / forms
+- [major] `conv-form-minimum-fields`: Build the waitlist form as one email input plus one button, ask for anything else after sign-up, and add each extra demo-form field only if the brief names who uses it.
+
+## conversion / social-proof
+- [major] `conv-reviews-not-cherry-picked`: Render ratings as 'score / 5 from N reviews on Source' with a link, and if the owner has no real reviews yet, leave the proof slot out rather than fill it with placeholders.
 
 ## copy / buttons and links
 - [major] `copy-button-verb-label`: Label each button with a verb plus its object ('Book a demo', 'Download the price list').

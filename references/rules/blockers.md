@@ -1,4 +1,4 @@
-# Blocker rules (35)
+# Blocker rules (37)
 Zero of these may fail before anything is called done.
 
 ### `a11y-accessible-auth` [blocker · standard]
@@ -261,6 +261,13 @@ Content still works when users override line height, paragraph, letter and word 
 - While designing: Do not clip text in fixed-height containers; test with line height 1.5, letter spacing 0.12em, word spacing 0.16em.
 - Sources: wcag-22-quickref
 
+### `brand-server-rendered-content` [blocker · evidence]
+The initial HTML response (before any JavaScript runs) contains the brand name, the h1, the hero description, primary navigation links, the main body copy and the JSON-LD.
+- Why: Vercel/MERJ: none of the major AI crawlers (GPTBot, ClaudeBot, PerplexityBot) render JavaScript; ChatGPT and Claude fetch JS files (11.50% and 23.84% of fetches) without executing them. Only Gemini, via Googlebot, renders. Client-only content is invisible to most answer engines. Caveats: Vercel's data is from late 2024; crawler capabilities can change, but no engine has documented JS rendering since.
+- Check (automated): curl the page with a GPTBot user agent and no JS; assert the raw HTML contains the site name, the h1 text, hero paragraph, nav hrefs and the application/ld+json blocks found in the rendered DOM. (tools: curl, playwright (rendered DOM for comparison))
+- While designing: Render all content and metadata on the server (SSG/SSR); use client JavaScript only for enhancement.
+- Sources: vercel-ai-crawler-2024, google-ai-features, ahrefs-ai-overlap-2025
+
 ### `comp-dialog-focus` [blocker · standard]
 Opening a modal dialog moves focus into it, Tab and Shift+Tab cycle only within it, Escape closes it, a visible close or Cancel button exists, and closing returns focus to the control that opened it (or to a logical next target if that control is gone).
 - Why: These are the APG keyboard and focus rules for modal dialogs; the close button is 'strongly recommended' there. Initial focus guidance: first focusable by default; a static start element for long or structured content; least destructive action for irreversible steps.
@@ -268,3 +275,10 @@ Opening a modal dialog moves focus into it, Tab and Shift+Tab cycle only within 
 - While designing: On open focus the first control (or the start of long content), trap Tab, wire Escape and a visible Close button, and restore focus to the opener on close.
 - Often conflicts with styles: glassmorphism, interactive-art
 - Sources: apg-dialog-modal, wcag-22-quickref
+
+### `conv-no-fake-urgency` [blocker · standard]
+The page has no countdown timer, 'only N left', 'N people viewing' or 'offer ends soon' message unless it reflects a real deadline or stock level from data, and no timer resets on reload or for a new visitor.
+- Why: Falsely claiming limited-time availability to force a decision is banned outright in the EU (UCPD Annex I point 7) and UK (DMCC Act 2024 Sch. 20 para 7). The EU's 2023 sweep found fake countdown timers on 42 of 399 shops checked. Luguri & Strahilevitz (1,963 US adults) show such pressure tactics do raise acceptance (11.3% control vs 25.8% mild vs 41.9% aggressive dark patterns), which is why regulators target them. Caveats: Real launch dates, real cohort caps and real sale end dates are lawful and can be shown; DSA Art. 25 applies to online platforms; ordinary company sites are covered by the UCPD and national law.
+- Check (hybrid): Search the DOM and scripts for countdown/timer/stock/viewers widgets; reload in a fresh profile and confirm any timer shows the same end time; ask the owner for the data source behind each scarcity claim. (tools: playwright, manual-review)
+- While designing: If the brief gives a real deadline, show the fixed date in text ('Founders' price until 31 January'); otherwise build no timer or scarcity badge.
+- Sources: eu-ucpd-annex-i, uk-dmcc-2024-sch20, ec-dark-patterns-sweep-2023, luguri-strahilevitz-2021, eu-dsa-art-25

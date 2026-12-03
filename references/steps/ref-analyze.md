@@ -5,7 +5,7 @@
 **Output artifact:** reference-notes -> `design/03-references/reference-notes.md`
 ## Procedure
 1. Pick the 6 to 10 most useful references. For each call get_site and read its style record, palette roles, fonts, tags and audit.
-2. Get the numbers before the impressions: get_craft with the slugs gives each site's scale contrast (headline over body), type scale step, section whitespace in body units, lead-object share of the first screen and motion timing, and the library's quartiles. Write them in the notes; they are what makes a page feel agency-grade, and compare_to_library checks your concepts against them later.
+2. Get the numbers before the impressions: get_craft with the slugs gives each site's scale contrast (headline over body), type scale step, section whitespace in body units, lead-object share of the first screen and motion timing, and the library's quartiles. Write them in the notes; they are what makes a page feel agency-grade, and compare_to_library checks your concepts later. It measures the anchors again with the code that measures your page, so its whitespace, lead-object and motion numbers differ from these: judge a concept by its output, not by these numbers.
 3. Annotate: page skeleton and section order, hero type, navigation, type scale and pairing, color roles and contrast, motion (what, when, how long), copy approach (headline structure, proof, CTA wording).
 4. Write a 'why it works' sentence for each notable move and the reusable principle behind it. For motion use phases: trigger, start, move, settle. [Craft]
 5. Use compare for two to four references that look alike on the surface to find what actually differs.

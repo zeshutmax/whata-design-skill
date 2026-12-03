@@ -59,10 +59,18 @@
 - [blocker] `a11y-name-role-value`: Use native elements; give custom controls a name, role and state; label icon-only buttons.
 - [blocker] `a11y-status-messages`: Announce success, error and progress messages through a live region without moving focus.
 
+## brand / ai-visibility
+- [blocker] `brand-server-rendered-content`: Render all content and metadata on the server (SSG/SSR); use client JavaScript only for enhancement.
+- [major] `brand-ai-crawlers-deliberate`: Write robots.txt to allow the search and retrieval bots explicitly and decide training bots separately, with a comment naming the choice.
+
 ## components / Modal dialog
 - [blocker] `comp-dialog-focus`: On open focus the first control (or the start of long content), trap Tab, wire Escape and a visible Close button, and restore focus to the opener on close.
 - [major] `comp-dialog-semantics`: Build modals with a titled dialog element or role=dialog plus aria-labelledby, and keep all its controls inside it.
 - [major] `comp-dialog-truly-modal`: Make the background inert and dimmed whenever the dialog is modal; for popovers that leave the page usable, do not set aria-modal.
+
+## conversion / dark-patterns
+- [blocker] `conv-no-fake-urgency`: If the brief gives a real deadline, show the fixed date in text ('Founders' price until 31 January'); otherwise build no timer or scarcity badge.
+- [major] `conv-neutral-decline-no-preselection`: Leave every opt-in unchecked, write the decline as 'No thanks', and give it the same size as the accept option.
 
 ## components / Cognitive accessibility: memory
 - [major] `a11y-coga-allow-paste-autofill`: Never block paste on inputs and set autocomplete tokens on every credential and contact field.
@@ -76,6 +84,20 @@
 
 ## components / Status messages
 - [major] `a11y-status-role-choice`: Default to role=status; use role=alert only for errors the user must act on now.
+
+## brand / distinctive-assets
+- [major] `brand-asset-set-declared`: Pick one to three brand assets, write them into the direction file, and repeat each one, unchanged, in the hero and at least two later sections.
+
+## brand / consistency
+- [major] `brand-assets-consistent-everywhere`: Define brand colours, logo and display font once as tokens and reference only those tokens; reuse the same mark file for logo, favicon, Organization logo and share image.
+
+## brand / search-identity
+- [major] `brand-name-consistent-everywhere`: Choose one site name string and use it verbatim in WebSite JSON-LD, og:site_name, every title's brand suffix, the logo's accessible name and the footer.
+- [major] `brand-organization-structured-data`: Add Organization JSON-LD with name, url, a 112 px-plus logo that reads on white, and sameAs links to the brand's official profiles.
+- [major] `brand-website-structured-data`: Add a single WebSite JSON-LD block to the root page with name, url and alternateName (ending with the lowercase domain).
+
+## brand / trust
+- [major] `brand-who-is-responsible`: Link an About page that names the people or company behind the site and a working contact route from every page's header or footer.
 
 ## components / Accordion / collapsible sections
 - [major] `comp-accordion-markup`: Write accordions as h3 > button[aria-expanded] followed by a div that gets the hidden attribute when collapsed; if content must show without JS, ship plain h3 + div and let the script add the button and the hidden state.
@@ -129,6 +151,15 @@
 
 ## components / Tooltips and toggletips
 - [major] `comp-tooltip-not-sole-label-no-interactive`: Prefer visible labels; if a tooltip is unavoidable, trigger on hover and focus, allow Escape, and keep it text only.
+
+## conversion / above-the-fold
+- [major] `conv-first-screen-says-what-and-next`: Size the hero so H1, one-line subhead and the primary button fit inside 667 px tall on mobile, and put any big visual below or beside them, never above.
+
+## conversion / forms
+- [major] `conv-form-minimum-fields`: Build the waitlist form as one email input plus one button, ask for anything else after sign-up, and add each extra demo-form field only if the brief names who uses it.
+
+## conversion / social-proof
+- [major] `conv-reviews-not-cherry-picked`: Render ratings as 'score / 5 from N reviews on Source' with a link, and if the owner has no real reviews yet, leave the proof slot out rather than fill it with placeholders.
 
 ## copy / buttons and links
 - [major] `copy-button-verb-label`: Label each button with a verb plus its object ('Book a demo', 'Download the price list').
