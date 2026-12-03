@@ -28,7 +28,7 @@
 ## Page weight budget
 ```
 ## Gates
-Rules to satisfy: `a11y-alt-text`, `craft-image-dimensions-reserved`, `craft-image-no-distortion`, `copy-alt-text-writing`, `distinct-real-imagery-and-icons`, `perf-lcp`, `perf-cls` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `a11y-alt-text`, `craft-image-dimensions-reserved`, `craft-image-no-distortion`, `copy-alt-text-writing`, `distinct-real-imagery-and-icons`, `perf-lcp`, `perf-cls` (read them with get_guidelines or references/rules/*.md).
 - [ ] Every image has alt text or is marked decorative.
 - [ ] The LCP image is identified and not lazy-loaded.
 ## Done when

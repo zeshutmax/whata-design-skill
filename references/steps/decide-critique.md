@@ -5,11 +5,11 @@
 **Output artifact:** critique-notes -> `design/05-decide/critique-notes.md`
 ## Procedure
 1. Build a rubric from the brief's success criteria, the design principles and the anti-goals, plus one row for resemblance to the library's strongest references and the owner's taste anchors (name the sites). Give each row a weight, state it in the table, and make the resemblance row weigh at least as much as the heaviest message row: a rubric made only of message and compliance rows favours the safest direction by construction. Score each direction 1 to 5 per row with a one-sentence reason, multiply by the weight, and check that the totals equal the sum of the rows before you write them down.
-2. Run review_design on each hero concept and add its blocker and major findings to the rubric.
+2. Run `review_design` (local) on each hero concept and add its blocker and major findings to the rubric.
 3. Ask questions rather than proposing fixes: What problem does this solve? Who is it for? What would make it fail? Park fixes for a later pass. [Craft: critique rules: everyone is a critic, avoid problem-solving, do not rush]
 4. Write down which strengths to carry over from each direction, even the ones you will not choose.
 ## Tools
-- `review_design`: path to each hero concept; Quality Bar results
+- `review_design` (local): path to each hero concept; Quality Bar results
 ## Output template
 ```markdown
 # Critique notes
@@ -24,7 +24,7 @@
 ## Quality Bar findings per direction
 ```
 ## Gates
-Rules to satisfy: `distinct-review-against-published-criteria` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `distinct-review-against-published-criteria` (read them with get_guidelines or references/rules/*.md).
 - [ ] Every score has a reason.
 - [ ] No fixes proposed inside the critique.
 ## Done when

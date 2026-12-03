@@ -118,7 +118,7 @@ Set the body size to 1rem (16px) or larger, sized up (17-20px) for long reading,
 - Verification note: generated from a craft-consensus rule; the technique itself was not separately verified
 ### Stepped rem sizes for headings (`minimal-clear--craft-fluid-type-rem-clamp`) [craft-consensus · verified]
 Set headline sizes in rem and step them at em/rem media queries (for example 3rem, 4rem, 7rem), keeping the smallest at least 40% of the largest; do not use clamp(rem + vw) for text that must scale; test at 200% zoom and 320 px.
-- How: Measured in Chrome 2026-11-05 (content/learn/measurements/type-zoom-2026-11-05.json): clamp(rem + vw) and vw sizes did not reach 200% at 200% zoom; stepped rem with small >= 40% of large did. See also step bt-scalable in big-type-and-modes.
+- How: Measured in Chrome 2026-11-05 (`references/`): clamp(rem + vw) and vw sizes did not reach 200% at 200% zoom; stepped rem with small >= 40% of large did. See also step bt-scalable in big-type-and-modes.
 - Satisfies: craft-fluid-type-rem-clamp
 ### Breakpoints where content breaks (`minimal-clear--craft-breakpoints-content-based`) [craft-consensus · partly-verified]
 Build the layout with fluid grid rules first and add a breakpoint in em only where you can see the content break.

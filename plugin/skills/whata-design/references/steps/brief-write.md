@@ -8,9 +8,9 @@
 2. Sections: problem and why now; audience and situation; goal and primary action; message; tone (filled in by the next step); scope (what the homepage contains and what it does not); constraints as inputs; deliverables and what 'done' means.
 3. State the version (v1). The brief changes if exploration reframes the problem; record each change with the reason. [Evidence: problem and solution develop together]
 4. Do not describe visuals or technology. If a sentence says how, move it to the constraints or delete it.
-5. Audience flags: if the audience profile flags people under stress, with low literacy, ESL, cognitive or learning disabilities, or screen-reader or dyslexia users, write under `Audience and situation`: `COGA escalation: the a11y-coga-* rules are major for this project` and name the reading level to aim for. Those rules (all fifteen are in `rules/build.md`) are then part of the brief's definition of done. [Our take]
-## Sections track (default)
-Applies only when the owner and you chose the sections track. In full, sprint and lean tracks ignore this section.
+5. Audience flags: if the audience profile flags people under stress, with low literacy, ESL, cognitive or learning disabilities, or screen-reader or dyslexia users, write under `Audience and situation`: `COGA escalation: the a11y-coga-* rules are major for this project` and name the reading level to aim for. Those rules (all fifteen are in `references/rules/build.md`) are then part of the brief's definition of done. [Our take]
+## Sections track
+Applies in the sections and quick tracks. In full, sprint and lean tracks ignore this section.
 - audience-profile, job-story, constraints and kickoff-notes are replaced by the Audience, Jobs, Constraints and Owner's words sections of need-statement.md. Read them from there.
 - Fill the Success section for real: the one primary action (a lead, a sign-up, a booking) and how it is counted. realize-qa checks it, and the picked sections must give it a place (a form slot in the hero or the close).
 - Keep the brief to one page. Its job in this track is to say what the page must do and say, not what it looks like: the look comes from the library sections picked next.
@@ -39,7 +39,7 @@ Applies only when the owner and you chose the sprint track. In lean and full tra
 ## Change log
 ```
 ## Gates
-Rules to satisfy: `ux-start-with-needs` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `ux-start-with-needs` (read them with get_guidelines or references/rules/*.md).
 - [ ] One page or less.
 - [ ] No visual or technical solution is prescribed.
 - [ ] Success criteria and constraints appear (full criteria are written in brief-success).

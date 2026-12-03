@@ -7,7 +7,7 @@ a Quality Bar of testable rules, recipes that keep bold styles accessible, and n
 
 - What it is and how it works: https://whata.design/skill/
 - The library it is built on: https://whata.design/library/
-- Version: 2026-12-03 (c6e7cdc)
+- Version: 2026-12-03 (5698d7a)
 
 ## Install
 
@@ -23,7 +23,7 @@ Or for one project, from its root:
 git clone https://github.com/zeshutmax/whata-design-skill .claude/skills/whata-design
 ```
 
-Then ask Claude to design or review a homepage; the skill loads when the task matches. Update with `git pull` in that folder.
+Then ask Claude for a landing page, a homepage, a portfolio or a redesign; the skill loads when the task matches. Update with `git pull` in that folder.
 
 With the skills CLI (Claude Code, Codex, Cursor and other agents; listed on skills.sh):
 
@@ -44,14 +44,17 @@ Other agents: point them at `SKILL.md` and let them read `references/` as the st
 
 ## What is inside
 
-- `SKILL.md`: the operating protocol (process, honesty rules, how to ask the owner, the Quality Bar).
+- `SKILL.md`: the operating protocol (process and tracks, honesty rules, how to ask the owner, the Quality Bar). A short
+  request runs the quick track: a page in one sitting, with every taste question left for you in `design/OPEN-QUESTIONS.md`.
 - `references/steps/`: one file per step.
 - `references/rules/`: the testable rules, by group.
 - `references/recipes/`: stylish looks that pass the rules.
 - `references/sections/`: five finished starter sections (hero, statement, features, FAQ, close) measured from real sites, with
-  their specs, markup in placeholder copy and the shared CSS and JS. The default `sections` track builds a page from them.
+  their specs, markup in placeholder copy, the shared CSS and JS and a working token file. The quick and sections tracks
+  build a page from them; the README there says how.
 - `references/kit/`: the audited base kit (header with a real mobile menu, heroes, features, FAQ, form, footer).
-- `references/principles.md`, `taxonomy.md`, `trends.md`, `GUIDE.md` and `guide.json` (everything in one file, for tools).
+- `references/MANUAL-REVIEW.md`: the review by hand (widths, 200% text, keyboard, names, contrast, motion, no JavaScript).
+- `references/principles.md`, `taxonomy.md`, `trends.md` and `GUIDE.md` (the process map and index).
 
 The MCP server (the live library, measured sections with their markup, rules and recipes as tools) is hosted and free with a key:
 https://whata.design/mcp/. With Claude Code:

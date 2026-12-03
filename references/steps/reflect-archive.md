@@ -5,8 +5,8 @@
 **Output artifact:** case-study -> `design/07-reflect/case-study.md`
 ## Procedure
 1. Write a one-page case study: need, brief, the three directions, the decision, results, what you would do differently.
-2. Add the live site to the gallery (skip if you may not write to the library; then write the entry as a ready-to-run command list for the owner): pnpm site add <url>, capture and audit run automatically; write the tags with its facts and apply them with status review.
-3. Write its style record from the design tokens and the decision log (pnpm site style).
+2. Add the live site to the gallery (skip if you may not write to the library; then write the entry as a ready-to-run command list for the owner): nothing (adding sites to the library is the curator's job)
+3. Write its style record from the design tokens and the decision log (nothing (adding sites to the library is the curator's job)
 ## Output template
 ```markdown
 # Case study

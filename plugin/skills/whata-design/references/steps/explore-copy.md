@@ -31,7 +31,7 @@ Applies only when the owner and you chose the sprint track. In lean and full tra
 - Unconfirmed facts used (each marked .assumed on the page and listed in OPEN-QUESTIONS.md):
 ```
 ## Gates
-Rules to satisfy: `copy-headline-swap-test`, `copy-specific-over-abstract`, `copy-no-buzzwords`, `copy-button-verb-label`, `copy-no-placeholder-text`, `ux-tagline-specific`, `ux-descriptive-labels` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `copy-headline-swap-test`, `copy-specific-over-abstract`, `copy-no-buzzwords`, `copy-button-verb-label`, `copy-no-placeholder-text`, `ux-tagline-specific`, `ux-descriptive-labels` (read them with get_guidelines or references/rules/*.md).
 - [ ] Each headline passes the swap test.
 - [ ] The primary action label names a result.
 - [ ] No placeholder text.

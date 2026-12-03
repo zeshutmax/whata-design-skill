@@ -227,7 +227,7 @@ At 320 CSS pixels wide (400% zoom at 1280 px) content works without two-dimensio
 ### `a11y-resize-text` [blocker · standard]
 Text can be enlarged to 200% by the browser without losing content or function. (WCAG 1.4.4, AA)
 - Why: Many people enlarge text.
-- Check (manual): WCAG's pass condition: text can be scaled to 200% using at least one scaling mechanism browsers offer (page zoom, text-only zoom, a larger default font size), with no loss of content or function. Text may shrink at smaller breakpoints if 200% is still reachable; the example is 20 px at 100% in a 1280 px window needing to display at twice that size when enlarged. Viewport-unit-only sizing is a listed failure (F94). Measured 2026-11-05: stepped rem sizes doubled under text-only enlargement; vw-only did not change; a clamp() with a vw term grew 1.14× (see content/learn/measurements).
+- Check (manual): WCAG's pass condition: text can be scaled to 200% using at least one scaling mechanism browsers offer (page zoom, text-only zoom, a larger default font size), with no loss of content or function. Text may shrink at smaller breakpoints if 200% is still reachable; the example is 20 px at 100% in a 1280 px window needing to display at twice that size when enlarged. Viewport-unit-only sizing is a listed failure (F94). Measured 2026-11-05: stepped rem sizes doubled under text-only enlargement; vw-only did not change; a clamp() with a vw term grew 1.14× (see `references/`).
 - While designing: Size text in rem or em; never in viewport units alone; check the page at 200% text size without clipping.
 - Often conflicts with styles: oversized-type
 - Sources: wcag-22-quickref, wcag-understanding-resize-text

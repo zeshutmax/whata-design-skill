@@ -5,7 +5,7 @@
 **Output artifact:** design-tokens -> `design/05-decide/design-tokens/`
 ## Procedure
 1. Write the tokens: color roles with a verified contrast table, type scale (rem), spacing scale, radii, borders, elevation, motion durations and easing, container widths, breakpoints. [Craft]
-2. Write a role table in DESIGN.md: every text role on the page (h1, section heading, card or item title, lead, body, label, numeral or stat, button, nav, caption, small print) gets exactly one token (family, size step, weight, case). Every element of a role uses that token; peers in one list or row (all values of a readout, all phase names) are one role, and an override for one member is a defect. Keep the hero to about four styles and the page to about eight. In a real run the owner's first complaint was "too many font variations, same-level things don't have the same font". `pnpm --silent --filter @whata/audit cli types <file>` checks it. [Our take]
+2. Write a role table in DESIGN.md: every text role on the page (h1, section heading, card or item title, lead, body, label, numeral or stat, button, nav, caption, small print) gets exactly one token (family, size step, weight, case). Every element of a role uses that token; peers in one list or row (all values of a readout, all phase names) are one role, and an override for one member is a defect. Keep the hero to about four styles and the page to about eight. In a real run the owner's first complaint was "too many font variations, same-level things don't have the same font". the type census (list every font size, weight and line height on the page; each role, such as body, lead or h2, uses one set everywhere) checks it. [Our take]
 3. Produce three files: DESIGN.md (the agent-readable summary with dos and don'ts), tokens.json in the W3C design-tokens format, tokens.css (CSS custom properties).
 4. Verify every contrast pair again with check_contrast and put the ratios in DESIGN.md. Include the recipe steps that apply to this direction.
 5. State the anti-slop decisions: which defaults you chose deliberately and why.
@@ -27,7 +27,7 @@ tokens.json: DTCG format ($type, $value).
 tokens.css: :root { --color-bg: ...; --space-1: ...; }
 ```
 ## Gates
-Rules to satisfy: `craft-color-role-tokens`, `craft-type-scale-tokens`, `craft-spacing-scale-tokens`, `distinct-radius-elevation-scale`, `a11y-contrast-text` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `craft-color-role-tokens`, `craft-type-scale-tokens`, `craft-spacing-scale-tokens`, `distinct-radius-elevation-scale`, `a11y-contrast-text` (read them with get_guidelines or references/rules/*.md).
 - [ ] Every token has a purpose.
 - [ ] Every contrast pair has a computed ratio.
 - [ ] No raw hex values are expected in components later: only tokens.

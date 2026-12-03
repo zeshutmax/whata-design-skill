@@ -22,7 +22,7 @@
 ## Decision rights (who signs off the brief, the direction)
 ```
 ## Gates
-Rules to satisfy: `ux-start-with-needs` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `ux-start-with-needs` (read them with get_guidelines or references/rules/*.md).
 - [ ] The owner's own words are recorded, not paraphrased.
 ## Done when
 - All five questions are answered or explicitly deferred with a default.

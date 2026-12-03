@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|
 ```
 ## Gates
-Rules to satisfy: `a11y-native-first`, `a11y-role-is-a-promise`, `comp-dialog-focus`, `comp-site-nav-no-menu-role`, `comp-tabs-semantics`, `comp-accordion-markup` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `a11y-native-first`, `a11y-role-is-a-promise`, `comp-dialog-focus`, `comp-site-nav-no-menu-role`, `comp-tabs-semantics`, `comp-accordion-markup` (read them with get_guidelines or references/rules/*.md).
 - [ ] Each interactive component names its pattern and keyboard behavior.
 - [ ] Native elements are used where they exist.
 ## Done when

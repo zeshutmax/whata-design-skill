@@ -23,7 +23,7 @@
 ## Primary action and where it appears
 ```
 ## Gates
-Rules to satisfy: `ux-primary-cta-above-fold`, `ux-front-load`, `ux-real-content-examples`, `copy-expert-review-before-launch` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `ux-primary-cta-above-fold`, `ux-front-load`, `ux-real-content-examples`, `copy-expert-review-before-launch` (read them with get_guidelines or references/rules/*.md).
 - [ ] Every must-have block has a source.
 - [ ] The primary action appears in the first screen.
 - [ ] Every block that gives legal, medical, financial or safety advice is marked `needs expert review` with the reviewer named.

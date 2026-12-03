@@ -22,7 +22,7 @@
 - Budget:
 ```
 ## Gates
-Rules to satisfy: `a11y-reduced-motion`, `a11y-pause-stop-hide`, `craft-motion-duration-range`, `craft-motion-easing-direction`, `craft-reduced-motion-replace`, `perf-cls` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `a11y-reduced-motion`, `a11y-pause-stop-hide`, `craft-motion-duration-range`, `craft-motion-easing-direction`, `craft-reduced-motion-replace`, `perf-cls` (read them with get_guidelines or references/rules/*.md).
 - [ ] Every motion has a reduced-motion variant and a no-JS fallback.
 ## Done when
 - All motions are specified with budgets and fallbacks.

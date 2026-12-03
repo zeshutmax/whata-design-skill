@@ -27,7 +27,7 @@
 - Evidence: [source | assumption]
 ```
 ## Gates
-Rules to satisfy: `ux-start-with-needs`, `a11y-test-with-people` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `ux-start-with-needs`, `a11y-test-with-people` (read them with get_guidelines or references/rules/*.md).
 - [ ] Every group states a situation, not only a demographic.
 - [ ] Each claim is tagged evidence or assumption.
 ## Done when

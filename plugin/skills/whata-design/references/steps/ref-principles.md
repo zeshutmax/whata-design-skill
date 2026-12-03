@@ -21,7 +21,7 @@
 ## The main tension and which side wins
 ```
 ## Gates
-Rules to satisfy: `distinct-written-direction` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `distinct-written-direction` (read them with get_guidelines or references/rules/*.md).
 - [ ] Each principle can be used to reject an option.
 - [ ] No principle is a platitude ('be user-friendly').
 ## Done when

@@ -10,7 +10,7 @@
 4. Check rhythm: sections must not all share the same template (centered title, three cards). [Our take]
 ## Tools
 - `get_recipe`: for the direction's styles
-- `review_design`: after each major change
+- `review_design` (local): after each major change
 ## Output template
 ```markdown
 # Homepage design
@@ -19,7 +19,7 @@ Screenshots at 390 and 1440.
 Known deviations from the tokens and why.
 ```
 ## Gates
-Rules to satisfy: `craft-group-by-proximity`, `craft-image-dimensions-reserved`, `craft-icons-one-family`, `distinct-section-rhythm-varied`, `distinct-no-identical-card-grid`, `a11y-headings-labels`, `copy-no-placeholder-text` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `craft-group-by-proximity`, `craft-image-dimensions-reserved`, `craft-icons-one-family`, `distinct-section-rhythm-varied`, `distinct-no-identical-card-grid`, `a11y-headings-labels`, `copy-no-placeholder-text` (read them with get_guidelines or references/rules/*.md).
 - [ ] All content is real or marked as draft.
 - [ ] States are designed, not only the default.
 ## Done when

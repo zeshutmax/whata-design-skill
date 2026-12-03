@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 ```
 ## Gates
-Rules to satisfy: `distinct-written-direction` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `distinct-written-direction` (read them with get_guidelines or references/rules/*.md).
 - [ ] At least 12 cards.
 - [ ] At least 5 art styles and 3 skeletons are represented.
 - [ ] No card contains a critique.

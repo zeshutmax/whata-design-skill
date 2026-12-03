@@ -31,7 +31,7 @@ Give the picture a text alternative that states its takeaway in one sentence (ro
     <title id="idx-title">40 library sites placed by measured headline-to-body contrast, from 2.1 to 9.4</title>
     <!-- one mark per real item; tick labels as <text> -->
   </svg>
-  <figcaption>Measured on 2026-11-17 from the captured pages. <a href="#idx-table">The values as a table</a></figcaption>
+  <figcaption>Measured from the captured pages. <a href="#idx-table">The values as a table</a></figcaption>
 </figure>
 <details><summary>All 40 values</summary><table id="idx-table">...</table></details>
 ```

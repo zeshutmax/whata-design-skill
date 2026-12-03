@@ -1,0 +1,52 @@
+/* A complete, neutral design system for the starter sections: every --ds-* token roles.css and the five sections read
+   (TOKENS.md lists what each one does). Load it after the font line and before sections.css and roles.css, and put the
+   class `ds` on <body>. Replace the values with the client's system; keep the checks:
+   - text: ink, muted, subtle and the accent are 4.5:1 or more on the ground, the surface and the dim surface
+     (here 17.2, 7.0, 6.3 and 5.7 on the ground)
+   - --ds-line-strong is 3:1 or more on the ground, the surface and the dim surface (here 3.8, 4.0 and 3.4)
+   - every size is rem and steps at px widths, never vw (a vw slope does not double at 200% text). */
+.ds {
+  /* families: the sans sets everything; the accent is the italic words and quotes only; mono is the label family */
+  --ds-font-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-accent: "Newsreader", Georgia, serif;
+  --ds-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* type scale: display (h1 and the closing headline), statement (the bridge sentence), h2, h3, lead, body, small, label */
+  --ds-display-size: 2.5rem; --ds-display-lh: 1.08; --ds-display-track: -0.035em; --ds-display-weight: 500;
+  --ds-statement-size: 2rem; --ds-statement-lh: 1.08;
+  --ds-h2-size: 2rem; --ds-h2-lh: 1.1; --ds-h2-track: -0.025em; --ds-h2-weight: 500;
+  --ds-h3-size: 1.5rem; --ds-h3-lh: 1.2; --ds-h3-track: -0.01em; --ds-h3-weight: 500;
+  --ds-lead-size: 1.25rem; --ds-lead-lh: 1.5;
+  --ds-body-size: 1rem; --ds-body-lh: 1.5;
+  --ds-small-size: 1rem; --ds-small-lh: 1.5; /* reading text is 16px or more, so small is the body size in muted ink */
+  --ds-label-size: 0.875rem; --ds-label-track: 0.08em;
+  --ds-button-size: 1rem;
+
+  /* ink and accent */
+  --ds-ink: #141414; --ds-ink-hover: #33332f; --ds-on-ink: #ffffff;
+  --ds-muted: #55554f; --ds-subtle: #5c5c57;
+  --ds-accent: #a3460c;
+  --ds-accent-tint: color-mix(in srgb, var(--ds-accent) 24%, var(--ds-ground));
+  --ds-glow: #ffd84a; /* optional: the hero glow's hue, decorative only (never text); unset, the glow is the accent tint */
+
+  /* grounds and lines */
+  --ds-ground: #f7f7f5; --ds-surface: #ffffff; --ds-surface-dim: #ececea; --ds-dark: #141414;
+  --ds-line: #e3e3df; --ds-line-strong: #7f7f7a;
+
+  /* layout and rhythm */
+  --ds-container: 1200px; --ds-gutter: 20px;
+  --ds-section-y: 64px; --ds-chapter-y: 96px; --ds-bridge-y: 80px;
+  --ds-form-gap: 16px; /* optional: the gap in a project's own forms (no starter section has a form) */
+
+  /* shape */
+  --ds-r-control: 12px; --ds-r-media: 24px; --ds-r-pill: 999px; --ds-control-h: 48px;
+
+  /* the page itself takes the system too */
+  background: var(--ds-ground); color: var(--ds-ink); font: 400 var(--ds-body-size)/var(--ds-body-lh) var(--ds-font-sans);
+}
+@media (min-width: 768px) {
+  .ds { --ds-display-size: 3rem; --ds-statement-size: 2.75rem; --ds-h2-size: 2.25rem; --ds-gutter: 24px; --ds-section-y: 96px; --ds-chapter-y: 128px; --ds-bridge-y: 120px; }
+}
+@media (min-width: 1280px) {
+  .ds { --ds-display-size: 4rem; --ds-statement-size: 3.5rem; --ds-h2-size: 2.5rem; --ds-chapter-y: 160px; --ds-bridge-y: 160px; }
+}

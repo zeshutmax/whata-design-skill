@@ -28,7 +28,7 @@
 - Shared chrome (header, footer, nav, switchers, global tokens): may change [list] / must not change [list]
 ```
 ## Gates
-Rules to satisfy: `perf-lcp`, `perf-inp`, `perf-cls` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `perf-lcp`, `perf-inp`, `perf-cls` (read them with get_guidelines or references/rules/*.md).
 - [ ] Accessibility and performance targets are written down, even if they are the defaults.
 ## Done when
 - Brand, stack, time, content, legal, accessibility, performance and shared-chrome lines are all present.

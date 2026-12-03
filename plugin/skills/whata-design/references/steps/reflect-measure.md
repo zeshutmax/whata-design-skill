@@ -6,11 +6,11 @@
 ## Procedure
 1. Ask the owner for the measures named in the success criteria after an agreed period (for example four weeks).
 2. Compare each result with its target. Note what you cannot conclude (sample too small, no baseline, seasonal effects).
-3. Re-run review_design on the live site; compare with launch.
+3. Re-run `review_design` (local) on the live site; compare with launch.
 ## Ask the owner (only what you cannot default)
 - Can you share the numbers for the success measures? (a) yes, the last four weeks from [analytics tool] (recommended) (b) not yet: I list what to collect.
 ## Tools
-- `review_design`: live URL
+- `review_design` (local): live URL
 ## Output template
 ```markdown
 # Metrics report

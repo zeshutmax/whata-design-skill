@@ -22,7 +22,7 @@
 ## Decision rule and decider
 ```
 ## Gates
-Rules to satisfy: `ux-test-iteratively` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `ux-test-iteratively` (read them with get_guidelines or references/rules/*.md).
 - [ ] At least one criterion can be measured without opinion.
 - [ ] Quality-bar line is present.
 ## Done when

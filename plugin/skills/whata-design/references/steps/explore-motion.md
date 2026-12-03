@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 ```
 ## Gates
-Rules to satisfy: `a11y-reduced-motion`, `a11y-pause-stop-hide`, `ux-minimal-motion`, `craft-motion-duration-range`, `distinct-motion-authored`, `perf-inp` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `a11y-reduced-motion`, `a11y-pause-stop-hide`, `ux-minimal-motion`, `craft-motion-duration-range`, `distinct-motion-authored`, `perf-inp` (read them with get_guidelines or references/rules/*.md).
 - [ ] Every motion has a purpose, a reduced-motion variant and (if automatic) a pause control.
 ## Done when
 - One lead motion idea and at most two supporting ones, each fully specified.

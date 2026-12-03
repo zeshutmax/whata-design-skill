@@ -23,7 +23,7 @@
 - Swap test result:
 ```
 ## Gates
-Rules to satisfy: `ux-purpose-clear`, `ux-tagline-specific`, `ux-objective-language` (read them with get_guidelines or rules/*.md).
+Rules to satisfy: `ux-purpose-clear`, `ux-tagline-specific`, `ux-objective-language` (read them with get_guidelines or references/rules/*.md).
 - [ ] The value proposition passes the swap test only if it is specific: with a competitor's name swapped in it becomes false or absurd.
 - [ ] Each proof point has a source.
 ## Done when
