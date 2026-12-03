@@ -1,0 +1,150 @@
+/* Design-system roles for library sections (2026-11-16, after the a client owner's review: "no design system, the fonts and
+   colours all differ").
+
+   A section's spec pins its geometry and motion: layout, proportions, spacing, beats. Its paint and type are not the
+   source's in a client page: they are ROLES, filled by the project's design system. This file maps every section
+   element to a role. A project defines the --ds-* tokens once (see TOKENS.md) and puts the class `ds` on the page
+   root; then every section shares one ink, one muted grey, one accent, one ground, one type scale, two button styles
+   and two corner radii. Without `ds` (the source rebuild), each section keeps its source's look. */
+
+/* ── type roles ───────────────────────────────────────────────── */
+.ds :is(.bh-h1, .op-h1, .fc-h2) { font-family: var(--ds-font-sans); font-weight: var(--ds-display-weight); font-size: var(--ds-display-size); line-height: var(--ds-display-lh); letter-spacing: var(--ds-display-track); color: var(--ds-ink); }
+.ds .bs-h2 { font-family: var(--ds-font-sans); font-weight: var(--ds-display-weight); font-size: var(--ds-statement-size); line-height: var(--ds-statement-lh); letter-spacing: var(--ds-display-track); color: var(--ds-ink); }
+/* the statement and the closing headline are their own roles, apart from the section h2, whatever their tag (critic-r7
+   i7-04, r9 c9-16): a project may keep them as h2 for SEO. The role sets everything a tag would otherwise bring, so an
+   h2 tag adds nothing: no balance from a global `h2 { text-wrap: balance }` (it would re-break the statement's measured
+   three lines), weight, family and tracking from the role, not the section h2. */
+.ds :is(.bs-h2, .fc-h2) { text-wrap: wrap; font-style: normal; margin: 0; }
+.ds :is(.bf-h3, .rc-title, .sl-h2, .ss-h2, .mc-title, .sn-h2, .fo-h2, .mf-h2, .sq-h2) { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h2-weight); font-size: var(--ds-h2-size); line-height: var(--ds-h2-lh); letter-spacing: var(--ds-h2-track); color: var(--ds-ink); }
+.ds :is(.sl-h2, .sn-h2) span { color: var(--ds-muted); }
+.ds :is(.bf-label, .rc-name, .mc-ch, .fo-name) { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h3-weight); font-size: var(--ds-h3-size); line-height: var(--ds-h3-lh); letter-spacing: var(--ds-h3-track); text-transform: none; color: var(--ds-ink); }
+.ds .mc-ch span { margin-right: .4em; color: var(--ds-subtle); }
+.ds :is(.bh-sub, .rc-intro, .mc-lead, .fc-lead, .op-sub) { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-lead-size); line-height: var(--ds-lead-lh); letter-spacing: 0; color: var(--ds-muted); }
+.ds .bh-sub { color: var(--ds-ink); }
+.ds :is(.sl-line, .sn-under p, .sl-rows summary, .mc-list a, .sn-index .ti, .mf-list summary, .sq-quote p) { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-body-size); line-height: var(--ds-body-lh); color: var(--ds-ink); }
+.ds .sn-under p span { color: var(--ds-muted); }
+.ds :is(.bf-desc, .rc-detail, .sl-facts, .sn-index .by, .mc-note, .sl-rows p, .form-note, .mf-list details p, .sq-handle) { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-small-size); line-height: var(--ds-small-lh); color: var(--ds-muted); }
+.ds .sl-facts dt, .ds .sl-facts b { color: var(--ds-ink); font-weight: 500; }
+.ds :is(.eyebrow, .mc-list .n, .ss-quote footer, .rc-link, .rc-size, .mc-label, .fo-label, .sq-eyebrow) { font-family: var(--ds-font-mono); font-style: normal; font-weight: 400; font-size: var(--ds-label-size); line-height: 1.4; letter-spacing: var(--ds-label-track); text-transform: uppercase; color: var(--ds-subtle); }
+.ds :is(.rc-link, .mc-label) { color: var(--ds-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.ds .mc-label b { color: inherit; font-weight: 400; }
+.ds .accent { font-family: var(--ds-font-accent); font-style: italic; color: var(--ds-accent); }
+/* the accent is emphasis, so it is rare (critic-r9 c9-04): the italic goes on the hero headline, the closing headline and
+   at most one middle beat the project names in its own file. Every other heading sets its accent span as plain heading
+   text in the sans, so the accent never turns into a tic and a heading without one never looks like a mistake. */
+.ds :is(.bs-h2, .bf-h3, .rc-title, .sl-h2, .ss-h2, .mc-title, .sn-h2, .fo-h2, .mf-h2, .sq-h2) .accent { display: inline; margin: 0; max-width: none; padding: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+/* field-label role (critic-r9 c9-10, i9-05): the words over a form's fields are where the reader acts, so they are body
+   size in the sans at weight 500 and in ink, never the 12px mono label. The mono label stays for eyebrows, step counts,
+   column heads and decorative labels inside product windows. */
+.ds :is(.pill-form label > span, .bracket-form label > span, .plan-form label > span) { font: 500 var(--ds-body-size)/1.4 var(--ds-font-sans); letter-spacing: 0; text-transform: none; color: var(--ds-ink); }
+/* byline role (shotbase-quotes, 2026-11-17): who said a quote. The name is body size in the sans at weight 600 and in
+   ink, so it reads as a signature and never as a card title (no h3); the handle or descriptor under it takes the small
+   role. The eyebrow pill keeps its shape on the surface fill, with its label in ink (the subtle grey is measured
+   against the ground, not the surface). */
+.ds .sq-name { font-family: var(--ds-font-sans); font-style: normal; font-weight: 600; font-size: var(--ds-body-size); line-height: var(--ds-body-lh); letter-spacing: 0; color: var(--ds-ink); }
+.ds .sq-quote p { letter-spacing: 0; }
+.ds .sq-eyebrow { background: var(--ds-surface); border-radius: var(--ds-r-pill); color: var(--ds-ink); }
+.ds .sq-tick { color: var(--ds-ink); }
+.ds .ss-quote p { font-family: var(--ds-font-accent); font-style: italic; font-size: var(--ds-h3-size); line-height: 1.35; color: var(--ds-ink); }
+.ds .ss-num { font-family: var(--ds-font-sans); font-weight: var(--ds-display-weight); letter-spacing: var(--ds-h2-track); }
+.ds .ss-stat { color: var(--ds-subtle); } .ds .ss-stat .lb { color: var(--ds-subtle); font-family: var(--ds-font-sans); font-weight: 400; font-size: var(--ds-small-size); line-height: var(--ds-small-lh); }
+.ds .ss-stat.on, .ds .ss-stat.on .lb { color: var(--ds-ink); }
+/* oriorai-portrait-hero chip (2026-11-17, a client r2): one status line at the body size (the source's 13 px is under the
+   reading floor), on the ground at 90% with a hairline; the status dot is the accent, never the source's green */
+.ds .op-chip { border-color: var(--ds-line); border-radius: var(--ds-r-pill); background: color-mix(in srgb, var(--ds-ground) 90%, transparent); font: 500 var(--ds-body-size)/1.4 var(--ds-font-sans); letter-spacing: 0; color: var(--ds-ink); }
+.ds .op-chip::before { width: 14px; height: 14px; margin-left: 4px; background: var(--ds-accent); box-shadow: 0 0 0 4px var(--ds-accent-tint); }
+
+/* ── colour roles: one ground, one surface, lines ─────────────── */
+.ds :is(.bh-hero, .op, .bs, .bf, .rc, .sl, .ss, .mc, .sn, .fc, .fo, .mf, .sq) { background: var(--ds-ground); color: var(--ds-ink); }
+/* each section's own slot variables take the system's values, so a rule the role map does not reach (a mark's letter,
+   a detail link, a focus ring, a hover fill) never shows the source's blue or wine (2026-11-17, a client r2) */
+.ds .ss { --ss-ink: var(--ds-ink); --ss-dim: var(--ds-subtle); --ss-dim-text: var(--ds-subtle); --ss-bg: var(--ds-ground); }
+.ds .sl { --sl-ink: var(--ds-ink); --sl-dim: var(--ds-muted); --sl-accent: var(--ds-accent); --sl-line: var(--ds-line); }
+.ds .sn { --sn-ink: var(--ds-ink); --sn-dim: var(--ds-muted); --sn-tint: var(--ds-surface-dim); --sn-accent: var(--ds-accent); }
+.ds .rc { --rc-ground: var(--ds-ground); --rc-ink: var(--ds-ink); --rc-brand: var(--ds-accent); }
+.ds .mc { --mc-ink: var(--ds-ink); --mc-grey: var(--ds-muted); --mc-accent: var(--ds-accent); }
+.ds .sq { --sq-ink: var(--ds-ink); --sq-grey: var(--ds-muted); }
+.ds .op { --op-bg: var(--ds-ground); }
+/* mckp-faq painted light (a light system takes its geometry only): the plus is muted ink (3:1 or more, it shows the
+   state), and the row's focus ring is the system's ink ring, not the source's white one */
+.ds .mf-icon::before, .ds .mf-icon::after { background: var(--ds-muted); }
+.ds :is(.mf-list summary, .sl-rows summary):focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 4px; }
+.ds .sq-card { background: var(--ds-surface); }
+.ds :is(.sq-avatar, .sq-pic) { background: var(--ds-surface-dim); }
+.ds span.sq-avatar { font: 600 var(--ds-body-size)/1 var(--ds-font-sans); color: var(--ds-ink); }
+.ds :is(.sl-feat-row, .sl-rows details, .sn-index li, .sn-index, .mf-list details, .mf-list) { border-color: var(--ds-line); }
+.ds .sl-rows details:last-child { border-bottom-color: var(--ds-line); }
+.ds .mc-rule { background: var(--ds-line-strong); }
+.ds .mc-list .lead { border-bottom-color: var(--ds-line-strong); }
+.ds .mc-list li::before { background: var(--ds-subtle); }
+.ds .rc-chips i { border-color: var(--ds-line-strong); border-radius: var(--ds-r-pill); }
+
+/* ── shape roles: media and controls ──────────────────────────── */
+.ds :is(.bf-card, .rc-pic, .sl-pic, .sn-item, .fo-card, .sq-card) { border-radius: var(--ds-r-media); }
+.ds .sq-pic { border-radius: var(--ds-r-control); }
+.ds :is(.bf-card) { background: var(--ds-surface-dim); }
+.ds .bf-card--dark, .ds .ui { background: var(--ds-dark); }
+.ds :is(.ui, .sl-mark) { border-radius: var(--ds-r-control); }
+.ds .sl-mark { background: var(--ds-surface-dim); }
+
+/* ── button roles: primary (ink) and secondary (outline) only ─── */
+/* the primary fill is the ink unless the project sets --ds-primary (TOKENS.md: a client who asked for one deep colour
+   on the main action, a client r2) */
+.ds :is(.bh-primary, .bh-cta, .op-cta, .fo-btn) { min-height: var(--ds-control-h); padding: 0 20px; border: 0; border-radius: var(--ds-r-control); background: var(--ds-primary, var(--ds-ink)); color: var(--ds-on-primary, var(--ds-on-ink)); font: 500 var(--ds-button-size)/1 var(--ds-font-sans); letter-spacing: 0; text-transform: none; }
+.ds :is(.bh-primary, .bh-cta, .op-cta, .fo-btn):hover { background: var(--ds-primary-hover, var(--ds-ink-hover)); }
+.ds :is(.ghost, .rc-action, .sl-btn, .halo-toggle, .bracket) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--ds-control-h); padding: 0 18px; border: 1px solid var(--ds-line-strong); border-radius: var(--ds-r-control); background: transparent; color: var(--ds-ink); font: 500 var(--ds-button-size)/1 var(--ds-font-sans); letter-spacing: 0; text-transform: none; }
+.ds :is(.ghost, .rc-action, .sl-btn, .halo-toggle, .bracket):hover { border-color: var(--ds-ink); background: var(--ds-surface); color: var(--ds-ink); }
+/* one size for every secondary button: font and height. The secondary is --ds-control-h everywhere (a client r10: the guide
+   rows at 44px beside 'All destinations' at 36px read as two secondary buttons); only the halo's text control is smaller */
+.ds .halo-toggle { min-height: 32px; padding: 0 12px; }
+/* motion-toggle role (2026-11-17, a client r2): the visible Pause / Play of any section that moves on its own (a crossfade,
+   an advancing stat, a turning ring). A sentence-case text control at the body size in muted ink, never an eyebrow and
+   never a third button; a drawn pause glyph that turns into play when aria-pressed is true. Hidden under reduced
+   motion, where nothing moves (TOKENS.md, "Controls are not eyebrows") */
+.ds .motion-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 8px; border: 0; border-radius: var(--ds-r-control); background: transparent; color: var(--ds-muted); font: 500 var(--ds-body-size)/1.25 var(--ds-font-sans); letter-spacing: 0; text-transform: none; cursor: pointer; }
+.ds .motion-toggle:hover { color: var(--ds-ink); }
+.ds .motion-toggle::before { content: ""; width: 6px; height: 8px; border-inline: 2px solid currentColor; box-sizing: border-box; }
+.ds .motion-toggle[aria-pressed="true"]::before { border: 0; width: 7px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (prefers-reduced-motion: reduce) { .ds .motion-toggle { display: none; } }
+.ds .bracket::before { content: none; }
+.ds :is(.sn-arrows button, .rc-next) { width: var(--ds-control-h); height: var(--ds-control-h); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-r-control); background: transparent; color: var(--ds-ink); box-shadow: none; font: 500 var(--ds-button-size)/1 var(--ds-font-sans); }
+.ds :is(.sn-arrows button, .rc-next):hover { border-color: var(--ds-ink); background: var(--ds-surface); }
+.ds .sl-plus { border-radius: var(--ds-r-control); background: transparent; border: 1px solid var(--ds-line-strong); color: var(--ds-ink); }
+/* one focus role: a 2px ink ring 4px off the element, so it never touches a label or its chevron (a client r10 c10-17); the
+   ring follows the element's own radius, and an element without one gets the control radius, so no square box */
+.ds :focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 4px; }
+.ds :where(a, button, summary, [tabindex]):where(:focus-visible):where(:not([class*="rounded"])) { border-radius: var(--ds-r-control); }
+/* text-link role: list rows that are buttons read as body text, not as a third button size */
+.ds .sn-index button { font-size: var(--ds-body-size); line-height: var(--ds-body-lh); }
+
+/* links inside text, picture placeholders, inline picture chips */
+.ds :is(.sl-rows p a, .sn-under p a, .mc-note a) { color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; }
+.ds :is(.sn-item, .rc-pic) { background: var(--ds-surface-dim); }
+.ds .bs .chip { border-radius: var(--ds-r-control); }
+
+/* ── layer roles: the hero object lives in its own stacking context at z-index 0, so its depth-sorted cards (inline
+   z-index up to 100) and its Pause control never paint over fixed chrome (header z-40) or an open menu (z-30+) ── */
+.ds :is(.bh-hero, .op) { position: relative; isolation: isolate; z-index: 0; }
+.ds .bh-object { isolation: isolate; }
+
+/* ── layout roles: one container, one gutter, one section rhythm ── */
+.ds { --ds-edge: max(var(--ds-gutter), calc((100% - var(--ds-container)) / 2)); }
+.ds :is(.bf, .mc, .fo, .mf, .sq) { padding-inline: var(--ds-edge); }
+.ds :is(.bf, .rc, .sl, .ss, .mc, .sn, .fo, .mf, .sq) { padding-block: var(--ds-section-y); }
+.ds .fc { padding-block: calc(var(--ds-section-y) * 1.25) var(--ds-section-y); }
+.ds .rc-head { padding: 0 var(--ds-edge); }
+/* every column starts on the content edge: the source's 5px nudge on the guide columns put them off the heading's edge */
+.ds .mc-cols { padding-left: 0; }
+.ds .rc-track { padding-left: calc(var(--ds-edge) - 15px); scroll-padding-left: calc(var(--ds-edge) - 15px); }
+.ds .rc-next { right: calc(var(--ds-edge) - 20px); }
+.ds :is(.sl, .sn, .ss) { padding-inline: var(--ds-gutter); }
+/* the FAQ grid spans the container, so its heading starts on the content edge like every other section */
+.ds .mf-inner { max-width: var(--ds-container); }
+.ds :is(.sl-inner, .sn-inner, .ss-inner) { max-width: var(--ds-container); }
+/* the statement is a bridge, not a section (critic-r9 c9-12): no screen-height floor, a bridge space above and
+   below it, so the rhythm steps (full section, bridge, full section) instead of one uniform pad. The bottom is half the
+   top because the next section brings its own section space. */
+.ds .bs { min-height: 0; padding-block: var(--ds-bridge-y) calc(var(--ds-bridge-y) / 2); }
+/* the two-tone stripe headings: the h2, then its explanation as a lead line */
+.ds :is(.sl-h2, .sn-h2) span { display: block; margin-top: 12px; max-width: 640px; font-size: var(--ds-lead-size); line-height: var(--ds-lead-lh); letter-spacing: 0; }
+.ds .sl-h2 { max-width: none; }

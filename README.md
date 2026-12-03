@@ -5,7 +5,7 @@ a Quality Bar of testable rules, recipes that keep bold styles accessible, and n
 
 - What it is and how it works: https://whata.design/skill/
 - The library it is built on: https://whata.design/library/
-- Version: 2026-12-03 (33e4eba)
+- Version: 2026-12-03 (b532a15)
 
 ## Install
 
@@ -31,6 +31,9 @@ Other agents: point them at `SKILL.md` and let them read `references/` as the st
 - `references/steps/`: one file per step.
 - `references/rules/`: the testable rules, by group.
 - `references/recipes/`: stylish looks that pass the rules.
+- `references/sections/`: five finished starter sections (hero, statement, features, FAQ, close) measured from real sites, with
+  their specs, markup in placeholder copy and the shared CSS and JS. The default `sections` track builds a page from them.
+- `references/kit/`: the audited base kit (header with a real mobile menu, heroes, features, FAQ, form, footer).
 - `references/principles.md`, `taxonomy.md`, `trends.md`, `GUIDE.md` and `guide.json` (everything in one file, for tools).
 
 The MCP server (the live library, measured sections with their markup, rules and recipes as tools) is hosted and free with a key:

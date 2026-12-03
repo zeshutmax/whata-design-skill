@@ -5,9 +5,11 @@ description: Use when designing or building a website homepage or landing page, 
 
 # whata.design agent design guide: operating protocol
 
-> **Public edition (2026-12-03, built from 33e4eba).** The whata.design MCP server is hosted and free with a key
+> **Public edition (2026-12-03, built from b532a15).** The whata.design MCP server is hosted and free with a key
 > (https://whata.design/mcp/): connect it and use its tools (`list_library_sections`, `get_library_section`, `search_sites`, `get_step`…)
-> where the steps name them. Without it, read the matching file in `references/` instead. The browser reviewer (`review_design`) and
+> where the steps name them. Without it, read the matching file in `references/` instead: the five starter sections are in
+> `references/sections/` (hero, statement, features, FAQ, close, with specs, markup and the shared CSS and JS) and the base kit
+> (`get_base`, `content/kit/`) is `references/kit/`. The browser reviewer (`review_design`) and
 > the audit CLI are not in the hosted server: where a step names them, a `pnpm --filter @whata/...` command or a `content/...` path from
 > the whata.design repository, do that check by hand (resize to 320, 390, 768 and 1440 px and to 200% text; run axe or Lighthouse for
 > contrast and names) and say it was manual.
