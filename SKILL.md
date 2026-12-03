@@ -5,7 +5,7 @@ description: Use when designing or building a website homepage or landing page, 
 
 # whata.design agent design guide: operating protocol
 
-> **Public edition (2026-12-03, built from 6a947cf).** The whata.design MCP server is hosted and free with a key
+> **Public edition (2026-12-03, built from c6e7cdc).** The whata.design MCP server is hosted and free with a key
 > (https://whata.design/mcp/): connect it and use its tools (`list_library_sections`, `get_library_section`, `search_sites`, `get_step`…)
 > where the steps name them. Without it, read the matching file in `references/` instead: the five starter sections are in
 > `references/sections/` (hero, statement, features, FAQ, close, with specs, markup and the shared CSS and JS) and the base kit

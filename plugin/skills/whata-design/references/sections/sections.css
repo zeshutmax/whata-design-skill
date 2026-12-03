@@ -1204,3 +1204,292 @@ a:hover > .sm-go .sm-go-shaft, a:focus-visible > .sm-go .sm-go-shaft { opacity: 
 @media (prefers-reduced-motion: reduce) {
   .sm *, .sm *::before, .sm *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
 }
+
+/* ── longbow-signup ── */
+/* Montserrat is the source's own (free) face: 400 and 600, no italic file. The accent word is the browser's slanted
+   400, as on the source. Merge: add "Montserrat:wght@400;600" to the shared font link and drop this import. */
+.lg {
+  --lg-ground: #161614;   /* slot: the band's dark ground */
+  --lg-bone: #E3DED0;     /* headline and typed text */
+  --lg-silver: #B4B4B4;   /* lead, placeholders, consent */
+  --lg-brass: #9D895C;    /* slot: the one accent (italic word, rule, button, link) */
+  position: relative; overflow: hidden;
+  padding: clamp(51px, 6.4vw, 90px) clamp(20px, 5vw, 80px);
+  background: var(--lg-ground); color: var(--lg-bone);
+  font: 400 1rem/1.55 Montserrat, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.lg-glow { position: absolute; inset: 0; z-index: 0; background-image: radial-gradient(circle, rgba(154, 138, 98, .06), transparent 60%); }
+.lg-inner { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; text-align: center; }
+.lg-h2 { margin: 18px 0 20px; font-family: inherit; font-weight: 400; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.05; letter-spacing: -.02em; color: var(--lg-bone); }
+.lg-h2 em { font-size: 1.2em; font-style: italic; color: var(--lg-brass); }
+.lg-lead { max-width: 56ch; margin: 0 auto 44px; font-size: clamp(1rem, 1.2vw, 1.1875rem); line-height: 1.6; color: var(--lg-silver); text-wrap: pretty; }
+
+/* Type sizes are the source's px values written in rem (16 px root), so they also grow with the reader's own text size. */
+/* the form: one brass rule under both fields and the button */
+.lg-form { display: flex; gap: 0; max-width: 33.75rem; margin: 0 auto; padding-bottom: 6px; border-bottom: 1px solid var(--lg-brass); }
+.lg-form input { flex: 1 1 0%; min-width: 0; margin: 0; padding: 14px 0; border: 0; border-radius: 0; background: transparent; color: var(--lg-bone); font: 400 .9375rem/normal Montserrat, "Helvetica Neue", Arial, sans-serif; outline: none; }
+.lg-form input::placeholder { color: var(--lg-silver); opacity: 1; }
+.lg-form .lg-first { flex: 0 0 32%; padding-right: 16px; margin-right: 16px; border-right: 1px solid rgba(154, 138, 98, .35); }
+.lg-btn { margin: 0; padding: 0 16px; border: 0; border-radius: 0; background: transparent; color: var(--lg-brass); font: 600 .6875rem/normal Montserrat, "Helvetica Neue", Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+/* visible focus (the source sets outline: none on the fields): the source's own focus ring, 2 px brass, 3 px off */
+.lg-form input:focus-visible, .lg-btn:focus-visible, .lg-consent input:focus-visible, .lg-consent a:focus-visible { outline: 2px solid var(--lg-brass); outline-offset: 3px; border-radius: 0; }
+
+/* consent line: native checkbox, brass when ticked */
+.lg-consent { display: flex; align-items: flex-start; gap: 10px; max-width: 60ch; margin: 16px auto 0; text-align: left; font-size: .71875rem; line-height: 1.55; color: var(--lg-silver); cursor: pointer; }
+.lg-consent input { flex: 0 0 auto; width: 16px; height: 16px; margin: 1px 3px 3px 4px; accent-color: var(--lg-brass); cursor: pointer; }
+.lg-consent a { color: var(--lg-brass); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: rgba(157, 137, 92, .55); transition: color .24s cubic-bezier(.16, 1, .3, 1), text-decoration-color .24s cubic-bezier(.16, 1, .3, 1); }
+.lg-consent a:hover { color: var(--lg-bone); text-decoration-color: currentColor; }
+
+.lg-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* reveal (part.js arms it; without a script, or under reduced motion, the block is simply shown) */
+.lg--armed .lg-inner { opacity: 0; transform: translateY(20px); }
+.lg--armed .lg-inner.is-in { opacity: 1; transform: none; transition: opacity 2s cubic-bezier(.16, 1, .3, 1) .2s, transform 2s cubic-bezier(.16, 1, .3, 1) .2s; }
+
+@media (max-width: 560px) {
+  .lg { padding: clamp(38px, 8.8vw, 64px) 20px; }
+  .lg-h2 { font-size: clamp(1.75rem, 7.5vw, 2.5rem); }
+  .lg-form { flex-direction: column; gap: 12px; border-bottom: 0; }
+  .lg-form input { width: 100%; text-align: left; border-bottom: 1px solid var(--lg-brass); }
+  .lg-form .lg-first { flex: 0 0 auto; margin-right: 0; padding-right: 0; border-right: 0; }
+  .lg-btn { align-self: flex-start; padding: 12px 18px; border: 1px solid var(--lg-brass); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg--armed .lg-inner { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── clay-prompt-signup: a question over a breathing prompt box, preset chips and an arrow button ── */
+/* Measured on clay.com 2026-12-03 (spec.md). Roobert (commercial) is replaced by Inter Tight; sizes, weights and line
+   heights are the source's, and each tracking value is set so the line keeps the source's measured width and breaks. */
+.cyp { --cyp-ink: #1b1a18; --cyp-tray: #f4f3f0; --cyp-chip: #fefdfb;
+  --cyp-chip-ink: #73716c;   /* source rgb(123,121,116), 4.3:1 on the chip; darkened to 4.8:1 */
+  --cyp-hint: #737373;       /* source #888 placeholder, 3.5:1 on white; darkened to 4.7:1 */
+  --cyp-shadow: 0 12px 24px -12px rgba(0, 0, 0, .12);
+  padding: 48px 0; background: #fff; color: #000; font: 400 16px/24px var(--font-display); }
+.cyp-inner { width: min(1280px, 95%); margin: 0 auto; padding: 64px 0; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+/* Roobert 500 48/48 at −1.92px, 557 px wide on one line; Inter Tight 500 at −.016em keeps the width */
+.cyp-h { margin: 0; font: 500 48px/48px var(--font-display); letter-spacing: -.0115em; color: #000; }
+.cyp-h label { cursor: default; }
+.cyp-form { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 640px; text-align: left; }
+
+/* The box: a white layer that breathes (scale 1 → 1.01) behind a textarea inset 8 px. The 1 px ring thickens to 2 px
+   when the pointer is on the 8 px rim (the source's hover); focus draws a 2 px ink ring (added). */
+.cyp-box { position: relative; z-index: 2; display: flex; flex-direction: column; }
+.cyp-scale { position: absolute; inset: 0; border-radius: 23.2px; background: #fff; transform-origin: 50% 50%;
+  box-shadow: var(--cyp-shadow), inset 0 0 0 1px rgba(209, 205, 199, .6); transition: box-shadow .5s cubic-bezier(.19, 1, .22, 1); }
+.cyp-scale:hover { box-shadow: var(--cyp-shadow), inset 0 0 0 2px rgba(209, 205, 199, .6); }
+.cyp-box:focus-within .cyp-scale { box-shadow: var(--cyp-shadow), inset 0 0 0 2px var(--cyp-ink); }
+/* Roobert 400 16/20.8 at −0.16px; Inter Tight at +.006em keeps the measured line breaks */
+.cyp-input { position: relative; z-index: 1; display: block; height: 144px; margin: 8px; padding: 11.2px 16px 16px; border: 0; border-radius: 20px;
+  background: #fff; color: var(--cyp-ink); font: 400 16px/20.8px var(--font-display); letter-spacing: .02em; resize: none; outline: none; }
+.cyp-input::placeholder { color: var(--cyp-hint); opacity: 1; }
+.cyp-loop { display: none; }
+
+/* Pause control (WCAG 2.2.2): not in the source. 28 px circle in the box's lower-left corner, gone once there is text. */
+.cyp-toggle { position: absolute; z-index: 3; left: 16px; bottom: 22px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(27, 26, 24, .06); color: var(--cyp-ink); cursor: pointer; }
+.cyp-toggle[hidden] { display: none; }
+.cyp-toggle:hover { background: rgba(27, 26, 24, .12); }
+.cyp-icon { width: 8px; height: 10px; border-left: 2.5px solid currentColor; border-right: 2.5px solid currentColor; }
+.cyp-toggle[aria-label="Play animation"] .cyp-icon { width: 0; height: 0; margin-left: 2px; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor; }
+
+/* The tray: 20 px narrower than the box on each side, under it, its lower corners rounded; room on the right for the arrow. */
+.cyp-tray { display: flex; align-items: center; gap: 8px; margin: 0 20px; padding: 11.2px 69.2px 11.2px 11.2px; border-radius: 0 0 23.2px 23.2px; background: var(--cyp-tray); }
+/* Roobert 500 14/18.2; Inter Tight 500 at +.012em keeps the chips' 139, 155 and 122 px widths */
+.cyp-chip { flex: none; padding: 10px 16px; border: 0; border-top: 1px solid #fff; border-bottom: 1px solid rgba(123, 121, 116, .15); border-radius: 12px;
+  background: var(--cyp-chip); color: var(--cyp-chip-ink); font: 500 14px/18.2px var(--font-display); letter-spacing: .023em; white-space: nowrap; cursor: pointer;
+  transition: color .15s linear, background-color .15s linear; }
+.cyp-go { position: absolute; z-index: 3; right: 31.2px; top: 171.2px; display: grid; place-items: center; width: 48px; height: 40px; padding: 0; border: 0; border-radius: 12px;
+  background: var(--cyp-ink); color: #fefdfb; cursor: pointer; }
+.cyp-go svg { width: 17.6px; height: 17.6px; }
+.cyp :is(.cyp-chip, .cyp-go, .cyp-toggle):focus-visible { outline: 2px solid var(--cyp-ink); outline-offset: 2px; }
+
+/* ≤991: the arrow moves into the box's lower-right corner; the tray shrinks to its chips, centred. */
+@media (max-width: 991px) {
+  .cyp { padding: 32px 0; }
+  .cyp-inner { padding: 48px 0; gap: 16px; }
+  .cyp-h { font-size: 36px; line-height: 36px; }
+  .cyp-form { align-items: center; }
+  .cyp-box { align-self: stretch; }
+  .cyp-input { padding-bottom: 56px; }
+  .cyp-tray { max-width: calc(100% - 40px); padding: 11.2px; }
+  .cyp-go { right: 16px; top: 104px; }
+}
+/* ≤767: the heading caps at 272 px (two lines), the chips wrap, centred. */
+@media (max-width: 767px) {
+  .cyp-inner { padding: 16px 0; }
+  .cyp-h { max-width: 272px; font-size: 32px; line-height: 32px; }
+  .cyp-tray { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 479px) {
+  .cyp-inner { padding: 16px 8px; gap: 20px; }
+}
+
+/* ── fauna-video-showcase: centred two-line heading, one 16:9 video card, three icon columns ── */
+/* Source: Matter 500 (commercial). Inter Tight 500 stands in; tracking is set per role so each line keeps the
+   source's measured width and its line breaks (h2 666 / 416 px at 64px, h3 154–161 px, the three paragraphs'
+   breaks in 310 px), not the source's tracking values (h2 −2px, h3 −0.5px, body 0). overflow-wrap: anywhere only
+   acts when one word is wider than its box (320 px at 200% text); it never changes the pinned breaks. */
+.fv { padding: 148px 0; background: #f8f0e3; color: #180102; font-family: var(--font-display); font-weight: 500; }
+.fv-in { display: flex; flex-direction: column; align-items: center; max-width: 1440px; margin: 0 auto; padding: 0 16px; }
+.fv-h2 { max-width: 774.4px; margin: 0 0 96px; text-align: center; font-weight: 500; font-size: 4rem; line-height: 1.03; letter-spacing: -.02em; text-box: cap alphabetic; overflow-wrap: anywhere; }
+.fv-card { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 80px; border-radius: 64px; overflow: hidden; isolation: isolate; background: rgba(24, 1, 2, .2); }
+.fv-video, .fv-cover, .fv-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fv-video { object-fit: cover; background: #180102; }
+.fv-poster { z-index: -1; object-fit: cover; object-position: 50% 50%; }
+/* The cover is its own stacking context with the poster under it, so the static button paints above the picture. */
+.fv-cover { display: flex; align-items: center; justify-content: center; isolation: isolate; transition: opacity .3s ease, visibility 0s linear 0s; }
+.fv-card.is-playing .fv-cover { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+/* The play button: a real <button>. Its ::after spans the whole card (the source's overlay is the click target,
+   cursor pointer), so a click anywhere on the poster plays. Source text #f8f0e3 on #63a4bc is 2.45:1; the label
+   and icon take the ink (7.25:1) and the fill keeps the source blue. */
+.fv-play { display: flex; align-items: center; gap: 8px; padding: 16px; border: 1px solid #63a4bc; border-radius: 8px; background: #63a4bc; color: #180102; font: 500 1rem/1.5rem var(--font-display); letter-spacing: .006em; cursor: pointer; transition: background-color .3s, color .3s, border-color .3s; }
+.fv-play::after { content: ""; position: absolute; inset: 0; }
+.fv-play svg { display: block; flex: none; width: 20px; height: 20px; margin-bottom: 1px; }
+.fv-play-t { display: block; text-box: cap alphabetic; }
+.fv-play:hover { background: #180102; border-color: #180102; color: #f8f0e3; }
+.fv-play:focus-visible { outline: 3px solid #f8f0e3; outline-offset: 0; box-shadow: 0 0 0 5px #180102; }
+.fv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 78.08px; width: 100%; max-width: 1085px; margin: 0; padding: 0; list-style: none; }
+.fv-item { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.fv-icon { display: block; flex: none; width: 64px; height: 64px; }
+.fv-h3 { margin: 0; font-weight: 500; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.006em; text-box: cap alphabetic; overflow-wrap: anywhere; }
+/* Source rgba(24,1,2,.4) is 2.7:1 on #f8f0e3; .6 is 5.2:1. */
+.fv-p { margin: 0; font-size: 1rem; line-height: 1.5rem; letter-spacing: .014em; color: rgba(24, 1, 2, .6); text-box: cap alphabetic; overflow-wrap: anywhere; }
+@media (max-width: 991px) {
+  .fv { padding: 80px 0; }
+  .fv-h2 { font-size: 3.125rem; letter-spacing: -.01em; } /* 533 px line, as the source */
+  .fv-card { border-radius: 24px; }
+}
+@media (max-width: 767px) {
+  .fv-h2 { font-size: 2rem; letter-spacing: -.02em; }
+  .fv-grid { display: flex; flex-direction: column; max-width: 273.6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fv-cover, .fv-card.is-playing .fv-cover, .fv-play { transition: none; }
+}
+
+/* ── butter-product-window: statement beside a product window that slides left as the page scrolls ── */
+/* The source sizes everything from v = min(100vw, 177.778vh) (the viewport width, capped at 16:9 of the
+   height). Window: content width, at most 90vh tall, 16:9. */
+.bpw {
+  --bpw-v: min(100vw, 177.778vh);
+  --bpw-pad: clamp(25px, calc(25px + (var(--bpw-v) - 375px) * .0385965), 80px);
+  --bpw-w: min(calc(100vw - 2 * var(--bpw-pad)), 160vh);
+  --bpw-h: calc(var(--bpw-w) * 9 / 16);
+  --bpw-ink: #0f0f0f;
+  position: relative;
+  overflow-x: clip;
+  background: #fafafa; /* the page ground; the source section is transparent over #fafafa */
+  color: var(--bpw-ink);
+  padding: 28.64px 0 calc(427px - var(--bpw-v) * .106667);
+}
+@media (min-width: 1024px) { .bpw { padding-top: 235px; } }
+.bpw-row { display: flex; flex-direction: column; gap: 50px; padding: 0 var(--bpw-pad); }
+.bpw-copy { display: flex; flex-direction: column; }
+/* Source: ABC Diatype Mono 13.49 px/24 px at 1440 (12.02 px at 390), tracking .036em, ink at .4 alpha.
+   IBM Plex Mono at the same size and tracking keeps its 215 px width. Alpha raised to .6 (4.5:1). */
+.bpw-eyebrow { margin: 0 0 25px; font: 400 clamp(12px, calc(12px + (var(--bpw-v) - 375px) * .0014035), 14.2px)/24px var(--font-mono); letter-spacing: .036em; color: rgba(15, 15, 15, .6); }
+/* Source: Die Grotesk 60.4 px at 1440 (32.4 px at 390, 70 px cap), line-height .9 (.97 from 1240 px),
+   tracking .006em, max-width 17ch (635.6 px at 1440). Inter Tight stands in: tracking set so the four
+   lines keep the source's breaks and widths (621 / 550 / 561 / 342 px at 1440). */
+.bpw-h2 { margin: 0; max-width: 10.523em; font: 400 min(70px, max(32px, calc(32px + (var(--bpw-v) - 375px) * .0266667)))/.9 var(--font-display); letter-spacing: -.023em; color: var(--bpw-ink); }
+@media (min-width: 1240px) { .bpw-h2 { line-height: .97; } }
+.bpw-media { container-type: inline-size; width: min(100%, 1066.67px); }
+@media (min-width: 1024px) { .bpw-media { width: min(100%, 160vh); } }
+
+/* ── the window: drawn on a 1308 × 736 grid (the recording's size at 1440) and scaled by --u ── */
+.bpw-window {
+  --u: calc(100cqw / 1308);
+  position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: clamp(14px, calc(14px + (var(--bpw-v) - 375px) * .0208092), clamp(32px, calc(var(--bpw-v) * .0166667), 33.333px));
+  background: #000; color: rgba(255, 255, 255, .88);
+  font-family: var(--font-display); font-size: calc(var(--u) * 10.5); line-height: 1.2; letter-spacing: .01em;
+}
+.bpw-window i, .bpw-window b { display: block; font-style: normal; }
+.bpw-side { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--u) * 200); padding: calc(var(--u) * 54) calc(var(--u) * 15) 0; }
+.bpw-logo { position: absolute; left: calc(var(--u) * 19); top: calc(var(--u) * 14); font: 400 calc(var(--u) * 17)/1 "Shrikhand", var(--font-display); letter-spacing: -.02em; color: #fff; }
+.bpw-group { display: flex; flex-direction: column; margin-bottom: calc(var(--u) * 8.5); }
+.bpw-gl { display: flex; align-items: center; height: calc(var(--u) * 28); padding-left: calc(var(--u) * 6); font-size: calc(var(--u) * 8.5); color: rgba(255, 255, 255, .5); }
+.bpw-it { display: flex; align-items: center; gap: calc(var(--u) * 6); height: calc(var(--u) * 27); padding-left: calc(var(--u) * 7); border-radius: calc(var(--u) * 6); font-size: calc(var(--u) * 10); color: rgba(255, 255, 255, .9); }
+.bpw-it--on { background: #262626; }
+.bpw-ic { width: calc(var(--u) * 11); height: calc(var(--u) * 11); border: calc(var(--u) * 1.2) solid currentColor; border-radius: calc(var(--u) * 2.5); opacity: .9; }
+.bpw-new { margin-left: calc(var(--u) * 3); padding: calc(var(--u) * 2) calc(var(--u) * 5); border-radius: calc(var(--u) * 4); background: #1c3418; color: #8fd47c; font-size: calc(var(--u) * 7); font-weight: 400; }
+.bpw-help { position: absolute; left: calc(var(--u) * 22); top: calc(var(--u) * 533); width: calc(var(--u) * 13); height: calc(var(--u) * 13); border: calc(var(--u) * 1.2) solid rgba(255, 255, 255, .8); border-radius: 50%; }
+.bpw-user { position: absolute; left: calc(var(--u) * 15); bottom: calc(var(--u) * 17); display: flex; align-items: center; gap: calc(var(--u) * 9); font-size: calc(var(--u) * 10); }
+.bpw-avatar { width: calc(var(--u) * 33); height: calc(var(--u) * 33); border-radius: calc(var(--u) * 9); background: #d9c27a; }
+.bpw-who { display: flex; flex-direction: column; gap: calc(var(--u) * 1); }
+.bpw-plan { color: rgba(255, 255, 255, .55); }
+.bpw-main { position: absolute; left: calc(var(--u) * 215); right: calc(var(--u) * 10); top: 0; bottom: 0; }
+.bpw-top { display: flex; align-items: center; gap: calc(var(--u) * 9); height: calc(var(--u) * 55); }
+.bpw-title { margin-right: auto; font-size: calc(var(--u) * 12.5); color: #fff; }
+.bpw-btn { display: flex; align-items: center; height: calc(var(--u) * 33); padding: 0 calc(var(--u) * 16); border: calc(var(--u) * 1) solid rgba(255, 255, 255, .85); border-radius: calc(var(--u) * 10); font-size: calc(var(--u) * 10); color: #fff; }
+.bpw-btn--fill { background: #f4f4f4; border-color: #f4f4f4; color: #111; }
+.bpw-head { display: flex; align-items: baseline; gap: calc(var(--u) * 8); height: calc(var(--u) * 58); padding-top: calc(var(--u) * 22); }
+.bpw-head--2 { height: calc(var(--u) * 69); padding-top: calc(var(--u) * 33); }
+.bpw-h { font-size: calc(var(--u) * 16.5); color: #fff; letter-spacing: 0; }
+.bpw-hs, .bpw-more { font-size: calc(var(--u) * 9.5); color: rgba(255, 255, 255, .62); }
+.bpw-more { margin-left: auto; margin-right: calc(var(--u) * 10); font-size: calc(var(--u) * 10); }
+.bpw-arrows { display: flex; gap: calc(var(--u) * 6); align-self: center; }
+.bpw-head:not(.bpw-head--2) .bpw-arrows { margin-left: auto; }
+.bpw-arrows i { width: calc(var(--u) * 22); height: calc(var(--u) * 22); border-radius: 50%; background: #161616; }
+.bpw-blocks, .bpw-temps { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 11); }
+.bpw-block { position: relative; height: calc(var(--u) * 123); padding: calc(var(--u) * 18) calc(var(--u) * 17); border-radius: calc(var(--u) * 28); background: #141414; display: flex; flex-direction: column; gap: calc(var(--u) * 4); }
+.bpw-bn { color: #fff; }
+.bpw-bs { color: rgba(255, 255, 255, .55); }
+.bpw-thumb { position: absolute; right: calc(var(--u) * 10.5); top: calc(var(--u) * 7.5); width: calc(var(--u) * 108); height: calc(var(--u) * 108); border-radius: calc(var(--u) * 20); box-shadow: inset 0 0 calc(var(--u) * 10) rgba(255, 255, 255, .22); }
+.bpw-thumb::after { content: ""; position: absolute; }
+.bpw-thumb--ring { background: #2d5420; }
+.bpw-thumb--ring::after { inset: 26%; border: calc(var(--u) * 2.4) solid #f2f2ea; border-radius: 50%; }
+.bpw-thumb--band { background: #b9d4de; }
+.bpw-thumb--band::after { left: 0; right: 0; top: 38%; height: 26%; background: #2d5b86; }
+.bpw-thumb--mark { background: #8b6e5b; }
+.bpw-thumb--mark::before { content: ""; position: absolute; left: 17%; top: calc(50% - var(--u) * 6); width: calc(var(--u) * 42); height: calc(var(--u) * 12); border-radius: calc(var(--u) * 3); background: #fff; }
+.bpw-thumb--mark::after { right: 17%; top: calc(50% - var(--u) * 7); width: calc(var(--u) * 14); height: calc(var(--u) * 14); border-radius: 50%; background: #fff; }
+.bpw-thumb--dot { background: #b7c6a3; }
+.bpw-thumb--dot::after { left: calc(50% - var(--u) * 9); top: calc(50% - var(--u) * 9); width: calc(var(--u) * 18); height: calc(var(--u) * 18); border-radius: 50%; background: #fff; }
+.bpw-temps { gap: calc(var(--u) * 10.5); }
+.bpw-temp { position: relative; height: calc(var(--u) * 470); border-radius: calc(var(--u) * 16); overflow: hidden; }
+.bpw-temp::after { content: ""; position: absolute; }
+.bpw-temp--mark { background: #2f4a4f; }
+.bpw-temp--mark::before { content: ""; position: absolute; left: 13%; top: calc(var(--u) * 214); width: calc(var(--u) * 128); height: calc(var(--u) * 34); border-radius: calc(var(--u) * 6); background: #fff; }
+.bpw-temp--mark::after { right: 13%; top: calc(var(--u) * 210); width: calc(var(--u) * 42); height: calc(var(--u) * 42); border-radius: 50%; background: #fff; }
+.bpw-temp--line { background: #efeee8; color: #1f1f1f; }
+.bpw-temp--line::after { left: calc(var(--u) * 12); right: calc(var(--u) * 12); top: calc(var(--u) * 216); height: calc(var(--u) * 38); border-radius: calc(var(--u) * 19); background: #23431b; }
+.bpw-squiggle { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bpw-temp--plain { background: #f8f8f3; }
+.bpw-temp--plain::after { left: calc(50% - var(--u) * 40); top: calc(var(--u) * 200); width: calc(var(--u) * 80); height: calc(var(--u) * 80); border: calc(var(--u) * 1.4) solid #d6d6cf; border-radius: 50%; }
+.bpw-temp--type { background: #e3ecca; }
+.bpw-temp--type::after { left: calc(var(--u) * -8); top: calc(var(--u) * 130); width: calc(var(--u) * 240); height: calc(var(--u) * 15); border-radius: calc(var(--u) * 3); background: #2a4a1c; box-shadow: calc(var(--u) * 30) calc(var(--u) * 30) 0 #2a4a1c, calc(var(--u) * 4) calc(var(--u) * 60) 0 #2a4a1c, calc(var(--u) * 40) calc(var(--u) * 90) 0 #2a4a1c, calc(var(--u) * -4) calc(var(--u) * 120) 0 #2a4a1c, calc(var(--u) * 24) calc(var(--u) * 150) 0 #2a4a1c, calc(var(--u) * 10) calc(var(--u) * 180) 0 #2a4a1c; }
+
+/* ── the scroll motion: only once part.js runs, motion is allowed, and the viewport is ≥1024 px ── */
+@media (min-width: 1024px) {
+  /* The pin: the window is held vertically centred for 100vh + (100vh − window)/2 of scroll (983 px at
+     1440 × 900) while the row slides left by its overflow (720 px). The section is at least 200vh. */
+  .bpw--js .bpw-track { height: calc(150vh + var(--bpw-h) / 2); }
+  .bpw--js { padding-bottom: calc(427px - var(--bpw-v) * .106667 + max(0px, 50vh - var(--bpw-h) / 2)); }
+  .bpw--js .bpw-pin { position: sticky; top: calc((100vh - var(--bpw-h)) / 2); height: var(--bpw-h); }
+  .bpw--js .bpw-row { flex-direction: row; gap: 0; width: max-content; will-change: transform; }
+  .bpw--js .bpw-copy { width: 50vw; height: var(--bpw-h); justify-content: center; }
+  .bpw--js .bpw-media { width: var(--bpw-w); }
+}
+
+/* ── reveal, once the script has run (never under reduced motion: the script does not arm it) ── */
+.bpw--js .bpw-eyebrow { opacity: 0; transform: translateY(14.4px); transition: transform 600ms cubic-bezier(0, 0, 0, 1), opacity 450ms linear; }
+.bpw--js .bpw-window { opacity: 0; transform: translateY(30px); transition: transform 800ms cubic-bezier(0, 0, 0, 1), opacity 528ms linear; }
+.bpw--js .bpw-eyebrow.is-in, .bpw--js .bpw-window.is-in { opacity: 1; transform: none; }
+.bpw--js .bpw-w { display: inline-block; opacity: 0; color: transparent; }
+/* Each word: opacity 0 → 1 over 680 ms; for its first 330 ms only a cyan 5 px glow of the letters shows
+   (hue-rotating 0 → 53°), then over 640 ms the letters fill in to ink while the glow turns red, widens to
+   8 px and fades. Words start 50 ms apart. Intermediate stops keep the source's straight-alpha colours. */
+.bpw--js .bpw-h2.is-in .bpw-w { animation: bpw-fade 680ms linear calc(var(--i) * 50ms) both, bpw-glow 970ms linear calc(var(--i) * 50ms) both; }
+@keyframes bpw-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bpw-glow {
+  0% { color: rgba(255, 255, 255, 0); text-shadow: 0 0 5px rgb(76, 199, 240); filter: hue-rotate(0deg); }
+  34% { color: rgba(255, 255, 255, 0); text-shadow: 0 0 5px rgb(76, 199, 240); filter: hue-rotate(53deg); }
+  34.1% { filter: hue-rotate(0deg); }
+  50.5% { color: rgba(195, 195, 195, .25); text-shadow: 0 0 5.75px rgba(121, 149, 180, .75); }
+  67% { color: rgba(135, 135, 135, .5); text-shadow: 0 0 6.5px rgba(166, 100, 120, .5); }
+  83.5% { color: rgba(75, 75, 75, .75); text-shadow: 0 0 7.25px rgba(210, 50, 60, .25); }
+  100% { color: var(--bpw-ink); text-shadow: 0 0 8px rgba(255, 0, 0, 0); filter: hue-rotate(0deg); }
+}

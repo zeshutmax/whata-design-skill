@@ -586,4 +586,202 @@
       measure();
     }
   }
+
+  // ── longbow-signup ──
+  {
+    // longbow-signup: the block fades in and rises 20 px once (2 s cubic-bezier(.16,1,.3,1), 200 ms delay) when it
+    // crosses 12% into view, or at once if it is already in view on load. Nothing under reduced motion.
+    if (!reduce && "IntersectionObserver" in window) {
+      document.querySelectorAll(".lg").forEach((sec) => {
+        const inner = sec.querySelector(".lg-inner");
+        if (!inner) return;
+        if (inner.getBoundingClientRect().top < innerHeight * 0.9) return; // in view on load: shown as is
+        sec.classList.add("lg--armed");
+        const io = new IntersectionObserver((entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          inner.classList.add("is-in");
+          io.disconnect();
+        }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+        io.observe(inner);
+      });
+    }
+  }
+
+  // ── clay-prompt-signup: the placeholder types the example prompts and the box breathes, on one rAF clock that runs
+  // only while the section is in view. Typing 45 ms a letter, a 1.5 s hold, deleting 27 ms a letter, 565 ms empty,
+  // then the next prompt; a "|" caret blinks every 500 ms. The box scales 1 → 1.01 → 1 every 1.8 s (sine in-out).
+  // Both stop while the field has focus or text, behind the Pause control, and under reduced motion (Play starts them).
+  document.querySelectorAll(".cyp").forEach((sec) => {
+    const input = sec.querySelector(".cyp-input"), scale = sec.querySelector(".cyp-scale"), btn = sec.querySelector(".cyp-toggle");
+    const phrases = [...sec.querySelectorAll(".cyp-loop li")].map((li) => li.textContent.trim()).filter(Boolean);
+    // Chips: put their prompt in the field and focus it, caret at the end (the source's behaviour).
+    sec.querySelectorAll(".cyp-chip").forEach((chip) => chip.addEventListener("click", () => {
+      input.value = chip.querySelector(".cyp-prompt")?.textContent.trim() ?? "";
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }));
+    if (!input || !scale || !btn || !phrases.length) return;
+    const TYPE = 45, DELETE = 27, HOLD = 1500, EMPTY = 565, BLINK = 500, BREATH = 1800, DEPTH = .01;
+    let i = 0, n = phrases[0].length, phase = "hold", due = 0, raf = 0, inView = false, focused = false;
+    let userPaused = reduce; // reduced motion: everything starts still; Play starts it on request
+    const setLabel = () => btn.setAttribute("aria-label", userPaused ? "Play animation" : "Pause animation");
+    const showToggle = () => { btn.hidden = input.value !== ""; };
+    btn.hidden = false; setLabel(); showToggle();
+    const running = () => inView && !userPaused && !focused && input.value === "" && !document.hidden;
+    // Stopped: the whole current prompt, no caret, box at rest; the next run starts with the hold.
+    const rest = () => { input.placeholder = phrases[i]; scale.style.transform = ""; n = phrases[i].length; phase = "hold"; due = 0; };
+    const frame = (t) => {
+      if (!running()) { raf = 0; rest(); return; }
+      if (!due) due = t + HOLD;
+      while (t >= due) {
+        if (phase === "hold") { phase = "delete"; due += DELETE; }
+        else if (phase === "delete") { n--; if (n <= 0) { n = 0; phase = "empty"; due += EMPTY; } else due += DELETE; }
+        else if (phase === "empty") { i = (i + 1) % phrases.length; phase = "type"; due += TYPE; }
+        else { n++; if (n >= phrases[i].length) { n = phrases[i].length; phase = "hold"; due += HOLD; } else due += TYPE; }
+      }
+      const caret = Math.floor(t / BLINK) % 2 === 0 ? "|" : "";
+      const text = phrases[i].slice(0, n) + caret;
+      if (input.placeholder !== text) input.placeholder = text;
+      const s = 1 + DEPTH * (1 - Math.cos((2 * Math.PI * t) / BREATH)) / 2;
+      scale.style.transform = `scale(${s.toFixed(4)})`;
+      raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (running() && !raf) raf = requestAnimationFrame(frame); else if (!running() && !raf) rest(); };
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; kick(); }, { threshold: .15 }).observe(sec);
+    input.addEventListener("focus", () => { focused = true; });
+    input.addEventListener("blur", () => { focused = false; kick(); });
+    input.addEventListener("input", () => { showToggle(); kick(); });
+    document.addEventListener("visibilitychange", kick);
+    btn.addEventListener("click", () => { userPaused = !userPaused; setLabel(); kick(); });
+  });
+
+  // ── fauna-video-showcase ──
+  // The play button reveals the client's film; three small icons move on one rAF clock (values in spec.md).
+  // `reduce` comes from the shared engine (prefers-reduced-motion: reduce): under it the icons keep their rest poses.
+  document.querySelectorAll(".fv").forEach((sec) => {
+    const card = sec.querySelector(".fv-card"), video = sec.querySelector(".fv-video"), btn = sec.querySelector(".fv-play");
+    if (card && video && btn) {
+      btn.addEventListener("click", () => {
+        if (video.dataset.src && !video.getAttribute("src")) video.src = video.dataset.src;
+        video.hidden = false;
+        card.classList.add("is-playing");
+        video.focus({ preventScroll: true }); // the button fades out: keyboard focus goes to the film's own controls
+        const p = video.play(); if (p) p.catch(() => {});
+      });
+    }
+
+    const $ = (k) => sec.querySelector(`[data-fv="${k}"]`);
+    const sqA = $("sq-a"), sqB = $("sq-b"), arch = $("arch"), bar = $("bar"), d = $("d");
+    if (!sqA || !sqB || !arch || !bar || !d) return;
+    const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+    const lerp = (a, b, f) => a + (b - a) * f;
+    // Each icon: a pose for its own time t (s), its step length and when in the step it comes to rest.
+    const CORNERS = [[1, 1], [32, 1], [32, 32], [1, 32]];   // icon 1: TL, TR, BR, BL (31 px squares)
+    const CENTRES = [[19, 19], [44, 19], [44, 44], [19, 44]]; // icon 3: the D's centre at each corner
+    const icons = [
+      { step: 1, rest: .7, pose(t) { // two squares step one corner clockwise every 1 s (0.7 s move, 0.3 s still)
+        const k = Math.floor(t), f = ease((t - k) / .7);
+        const at = (i) => { const a = CORNERS[(i + k) % 4], b = CORNERS[(i + k + 1) % 4]; return [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; };
+        const [ax, ay] = at(0), [bx, by] = at(2);
+        sqA.setAttribute("x", ax.toFixed(2)); sqA.setAttribute("y", ay.toFixed(2));
+        sqB.setAttribute("x", bx.toFixed(2)); sqB.setAttribute("y", by.toFixed(2));
+      } },
+      { step: 1.5, rest: 1.1, pose(t) { // arch and bar trade heights every 1.5 s (1.1 s move, 0.4 s still)
+        const k = Math.floor(t / 1.5), f = ease((t - k * 1.5) / 1.1), up = k % 2 === 0;
+        const top = up ? lerp(35, 8, f) : lerp(8, 35, f), barTop = up ? lerp(10, 38, f) : lerp(38, 10, f);
+        arch.setAttribute("d", `M4 63V${(top + 14).toFixed(2)}A14 14 0 0 1 32 ${(top + 14).toFixed(2)}V63Z`);
+        bar.setAttribute("y", barTop.toFixed(2)); bar.setAttribute("height", (62 - barTop).toFixed(2));
+      } },
+      { step: 1.7, rest: 1.1, pose(t) { // the D rolls one corner clockwise every 1.7 s: 0.6 s move, 0.5 s quarter turn, 0.6 s still
+        const k = Math.floor(t / 1.7), u = t - k * 1.7, f = ease(u / .6);
+        const a = CENTRES[k % 4], b = CENTRES[(k + 1) % 4];
+        const rot = 90 * k + 90 * ease((u - .6) / .5);
+        d.setAttribute("transform", `translate(${lerp(a[0], b[0], f).toFixed(2)} ${lerp(a[1], b[1], f).toFixed(2)}) rotate(${(rot % 360).toFixed(2)})`);
+      } },
+    ];
+    if (reduce) return; // rest poses only, as drawn in the markup
+    // WCAG 2.2.2: each run lasts at most 5 s and ends on a rest pose. A run starts when the section comes into view
+    // (30%, as the source's Rive player) and when the pointer enters an item (that item's icon).
+    const LIMIT = 5;
+    const clocks = icons.map(() => ({ t: 0, stop: 0 }));
+    const lastRest = (ic, upTo) => { const k = Math.floor((upTo - ic.rest) / ic.step); return Math.max(0, k * ic.step + ic.rest); };
+    let raf = 0, last = 0;
+    const frame = (now) => {
+      const dt = last ? Math.min((now - last) / 1000, .1) : 0; last = now;
+      let busy = false;
+      icons.forEach((ic, i) => {
+        const c = clocks[i];
+        if (c.t >= c.stop) return;
+        c.t = Math.min(c.t + dt, c.stop); ic.pose(c.t);
+        if (c.t < c.stop) busy = true;
+      });
+      raf = busy ? requestAnimationFrame(frame) : 0;
+    };
+    const run = (which) => {
+      which.forEach((i) => { const c = clocks[i]; if (c.t >= c.stop) c.stop = lastRest(icons[i], c.t + LIMIT); });
+      if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+    };
+    const grid = sec.querySelector(".fv-grid");
+    if (grid && "IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) run([0, 1, 2]); }, { threshold: .3 }).observe(grid);
+    }
+    sec.querySelectorAll(".fv-item").forEach((item, i) => item.addEventListener("pointerenter", () => run([i])));
+  });
+
+  // ── butter-product-window ──
+  {
+    // butter-product-window: from 1024 px up, the window is held vertically centred while the scroll slides
+    // the row left by its overflow (0 → 720 px at 1440 × 900, linear in scroll, over 100vh + (100vh − window)/2
+    // of scroll), so the window ends as one wide rounded window on the content edges. One rAF frame per
+    // scroll or resize event (the shared clock pattern: frames run only while something changes).
+    // The eyebrow, the statement's words and the window reveal once, when each top passes 100 px above the
+    // viewport bottom. Under reduced motion the script does nothing: the section stays still, stacked,
+    // with everything shown (the layout the source uses below 1024 px). Without the script, the same.
+    if (!reduce) {
+      document.querySelectorAll(".bpw").forEach((sec) => {
+        const track = sec.querySelector(".bpw-track"), pin = sec.querySelector(".bpw-pin"), row = sec.querySelector(".bpw-row");
+        const eyebrow = sec.querySelector(".bpw-eyebrow"), h2 = sec.querySelector(".bpw-h2"), win = sec.querySelector(".bpw-window");
+        if (!track || !pin || !row) return;
+        // split the statement into words (text nodes only, spaces kept) for the word-by-word reveal
+        if (h2) {
+          let i = 0;
+          const walker = document.createTreeWalker(h2, NodeFilter.SHOW_TEXT), texts = [];
+          while (walker.nextNode()) texts.push(walker.currentNode);
+          for (const node of texts) {
+            const frag = document.createDocumentFragment();
+            for (const part of node.textContent.split(/(\s+)/)) {
+              if (!part) continue;
+              if (/^\s+$/.test(part)) { frag.append(part); continue; }
+              const s = document.createElement("span"); s.className = "bpw-w"; s.style.setProperty("--i", i++); s.textContent = part; frag.append(s);
+            }
+            node.replaceWith(frag);
+          }
+        }
+        sec.classList.add("bpw--js");
+        // reveal: once, when the element's top is 100 px inside the viewport (or it is already above it)
+        const io = new IntersectionObserver((ents) => {
+          for (const en of ents) if (en.isIntersecting || en.boundingClientRect.bottom < 0) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+        }, { rootMargin: "0px 0px -100px 0px" });
+        [eyebrow, h2, win].filter(Boolean).forEach((el) => io.observe(el));
+        // the slide
+        const wide = matchMedia("(min-width: 1024px)");
+        let raf = 0;
+        const frame = () => {
+          raf = 0;
+          if (!wide.matches) { row.style.transform = ""; return; }
+          const h = pin.offsetHeight, run = track.offsetHeight - h;
+          const start = (innerHeight - h) / 2; // the sticky top: the pin starts when the window is centred
+          const p = run > 0 ? Math.min(1, Math.max(0, (start - track.getBoundingClientRect().top) / run)) : 0;
+          const dist = Math.max(0, row.offsetWidth - document.documentElement.clientWidth);
+          row.style.transform = `translate3d(${(-p * dist).toFixed(2)}px,0,0)`;
+        };
+        const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+        addEventListener("scroll", ask, { passive: true });
+        addEventListener("resize", ask);
+        wide.addEventListener("change", ask);
+        ask();
+      });
+    }
+  }
 })();

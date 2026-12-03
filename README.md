@@ -3,9 +3,11 @@
 A web design skill for Claude Code (and any agent that reads Markdown): a designer's process from need to launch,
 a Quality Bar of testable rules, recipes that keep bold styles accessible, and named design principles.
 
+[![skills.sh](https://skills.sh/b/zeshutmax/whata-design-skill)](https://skills.sh/zeshutmax/whata-design-skill)
+
 - What it is and how it works: https://whata.design/skill/
 - The library it is built on: https://whata.design/library/
-- Version: 2026-12-03 (6a947cf)
+- Version: 2026-12-03 (c6e7cdc)
 
 ## Install
 
@@ -22,6 +24,12 @@ git clone https://github.com/zeshutmax/whata-design-skill .claude/skills/whata-d
 ```
 
 Then ask Claude to design or review a homepage; the skill loads when the task matches. Update with `git pull` in that folder.
+
+With the skills CLI (Claude Code, Codex, Cursor and other agents; listed on skills.sh):
+
+```bash
+npx skills add zeshutmax/whata-design-skill
+```
 
 Or as a Claude Code plugin, with the MCP server included (it asks for your free key from https://whata.design/mcp/):
 
