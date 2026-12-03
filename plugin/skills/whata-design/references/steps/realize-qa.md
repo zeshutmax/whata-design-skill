@@ -5,7 +5,7 @@
 **Output artifact:** qa-report -> `design/06-realize/qa-report.md`
 ## Procedure
 1. Measure a production build behind compression: a static export served by a plain local server sends files uncompressed, and on a throttled phone that read as a 5 to 6 s first paint for a page that paints in 1.4 s with gzip. Serve it with any static file server (gzip, like a CDN), or measure the deployed preview.
-2. Critic pass (get_critic_brief): build for production, shoot desktop, mobile, reduced motion and keyboard states, and give a fresh subagent the critic brief and the screenshots only. Every category (Design, Usability, Creativity, Content) must reach 8 with evidence; its fix list is the next pass, and its one-line reading of the idea must match the concept. At least two passes; a new critic each time. Finish with 'remove one accessory'. Record the scores in design/06-realize/critic.md as a model's scores.
+2. Critic pass (get_studio topic critic): build for production, shoot desktop, mobile, reduced motion and keyboard states, and give a fresh subagent the critic brief and the screenshots only. Every category (Design, Usability, Creativity, Content) must reach 8 with evidence; its fix list is the next pass, and its one-line reading of the idea must match the concept. At least two passes; a new critic each time. Finish with 'remove one accessory'. Record the scores in design/06-realize/critic.md as a model's scores.
 3. Run `review_design` (local) (or the audit CLI) on desktop and mobile; list every failure and every rule that needs a person. A rule the audit did not evaluate is not a pass: the audit lists the rules it skipped, and '0 failures' only means none of the rules it did check failed. Serve the build over http (not file://) so stylesheets load.
 4. State and keyboard checks are owned by realize-sweep when it ran (states, widths, 200% text, reduced motion, no-JS): link to its state-sweep.md instead of repeating them, and do here only the checks the sweep does not cover (screen reader or accessibility tree, forced colours, performance, the rest of this list).
 5. Do the manual list. Owned by realize-sweep when it ran, so link and do not repeat: keyboard-only pass, text at 200%, 320 px reflow, reduced motion, dark mode, no-JS load. Owned here: a screen reader smoke test (VoiceOver: headings, landmarks, links, forms, dialogs; if you cannot run a screen reader, read the accessibility tree with Playwright's `page.accessibility.snapshot()` or `locator.ariaSnapshot()` for headings, landmarks, names, roles and states, and record the result as `accessibility tree only, not a screen reader test`: it is not a substitute and the owner should have someone run VoiceOver or NVDA); zoom 400%; text spacing override; forced colors; slow network. When the sweep did not run, do the owned-by-sweep checks here as well. [Standard + Craft]
@@ -28,7 +28,7 @@
 ## Quick track
 Applies only in the quick track (one sitting, no waiting), together with the Sections track part below. In the other tracks ignore this section.
 - One review pass, then hand over: run the review on the built page (`review_design` (local), or the manual review where it is not connected) at 320, 390, 768 and 1440 px and 200% text, fix every blocker, and list the majors you left with a reason.
-- When you can start a subagent, one fresh critic scores the page from screenshots only (get_critic_brief) and its scores are recorded as a model's. Otherwise say the page was not scored blind.
+- When you can start a subagent, one fresh critic scores the page from screenshots only (get_studio topic critic) and its scores are recorded as a model's. Otherwise say the page was not scored blind.
 - Hand over the page with design/OPEN-QUESTIONS.md on top: the section pick (ASSUMED until the owner confirms), every assumed fact, and what a person still has to check (screen reader, real phones). Write `built, reviewed, not approved`.
 ## Sections track
 Applies in the sections and quick tracks. In full, sprint and lean tracks ignore this section.
@@ -41,7 +41,7 @@ Applies only when the owner and you chose the sprint track. In lean and full tra
 - realize-qa is not optional in the sprint: the prototype had only a blocker review before the Day 5 test. Run the whole step on the finished build, and report the status honestly (`built, audited, not approved` with no owner and no test). Day 5's `UNTESTED` stays in the report.
 ## Tools
 - `review_design` (local): the built page; use an absolute file path or an http URL; desktop and mobile
-- `get_critic_brief`: the brief and rubric for a fresh critic subagent; 8 or above in every category
+- `get_studio`: topic critic: the brief and rubric for a fresh critic subagent; 8 or above in every category
 ## Output template
 ```markdown
 # QA report

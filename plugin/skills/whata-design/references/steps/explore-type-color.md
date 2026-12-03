@@ -15,7 +15,7 @@
 ## Tools
 - `check_contrast`: pairs [{fg, bg, role}] with role text (4.5:1, the default if you leave it out), large-text (3:1) or ui (3:1, borders, focus rings, icons); returns ratio and pass/fail
 - `find_by_color`: to find references near a brand color
-- `get_design_system`: a reference's tokens as a starting point
+- `get_site`: format tokens: a reference's tokens as a starting point
 ## Output template
 ```markdown
 # Type and color studies

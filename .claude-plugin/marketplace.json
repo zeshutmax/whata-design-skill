@@ -10,7 +10,7 @@
       "name": "whata-design",
       "source": "./plugin",
       "description": "Design homepages from real, measured sites: process, rules, recipes and the library over MCP.",
-      "version": "1.20261203.0",
+      "version": "1.20261203.2",
       "category": "design"
     }
   ]

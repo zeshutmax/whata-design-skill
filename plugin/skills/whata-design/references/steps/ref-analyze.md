@@ -12,7 +12,7 @@
 ## Tools
 - `get_site`: style record, palette roles, fonts, audit summary and failing rules
 - `get_craft`: slugs; scale contrast, type step, whitespace, lead-object share and motion timing per site, with the library quartiles
-- `get_design_system`: format markdown for the DESIGN.md of a reference
+- `get_site`: format design-md: the DESIGN.md of a reference
 - `get_design_brief` (local): tokens, components, section map, image files and audit failures of a reference: enough to study or rebuild its structure without a screenshot
 - `compare`: slugs of 2 to 4 references
 ## Output template

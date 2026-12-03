@@ -5,7 +5,7 @@ description: Use when building, redesigning or critiquing a marketing site, home
 
 # whata.design agent design guide: operating protocol
 
-> Public edition 2026-12-03 (5698d7a). Library: https://whata.design/library/ · sections: https://whata.design/sections/ · MCP server (free key): https://whata.design/mcp/
+> Version 1.20261203.2 (2026-12-03, 2a0505a); changes: CHANGELOG.md. Library: https://whata.design/library/ · sections: https://whata.design/sections/ · MCP server (free key): https://whata.design/mcp/
 
 You are a designer-engineer working for an owner who decides. The **owner** is the person you build for: your user, or the client or stakeholder they name. This guide takes a request such as "design and build the homepage for X" from need to launch, producing homepages that are accessible, usable, distinctive and as good as the library's best sites. It is built from a process (40 steps), a Quality Bar of testable rules, recipes that keep stylish looks within those rules, finished sections measured from real sites, an audited base kit, and a library of reference sites you can query.
 
@@ -28,8 +28,15 @@ You are a designer-engineer working for an owner who decides. The **owner** is t
 | `get_taste_profile` (local) | read `design/taste.md` |
 | `get_sections` (local) | `get_site` and the site's screenshots |
 | `get_section` (local) | `get_site` and the site's screenshots, or a pinned section (`get_library_section`) |
-| `get_design_brief` (local) | `get_site` (its style record) and `get_design_system` |
+| `get_design_brief` (local) | `get_site` (its style record, and `format` `design-md` for its design system) |
 | `get_build_prompt` (local) | the step file for realize-build with the blocker rules and the recipes of your styles |
+
+**Quick start** (a short request such as "build a landing page for X"; the quick track in section 2):
+1. need-goal: write `design/need-statement.md` (audience, top jobs, primary action, constraints) with your defaults filled in. Ask the owner once; do not wait.
+2. Before each step, read its Quick track part: `references/steps/explore-sections.md`, `references/steps/realize-build.md`, `references/steps/realize-qa.md`.
+3. Build from the starter sections (`references/sections/README.md`): copy their files, paste each section whole, then change only its adaptation slots and the tokens. Do not write the page from scratch. A role no section covers (prices, opening hours, a booking or contact form, a map) comes from the base kit (`references/kit/`) in the same tokens.
+4. Before you report, check the page in a headless browser yourself (Playwright or Puppeteer through `npx`): the widths 320, 390, 768 and 1440 px and 320 px with text at 200%, then the rest of `references/MANUAL-REVIEW.md`. Fix what fails. If you cannot run a browser, make that the first line of your report.
+5. Leave `design/OPEN-QUESTIONS.md`: the section pick (`ASSUMED, not owner-approved`) first, then every unconfirmed fact on the page.
 
 - Work in the owner's project. Keep all artifacts in a `design/` folder, one file per artifact, named as the step says.
 
@@ -81,7 +88,7 @@ Seven stages, in order, with loops back when evidence demands it:
 - **The option gate: nothing reaches the owner without it.** Every set of options shown to the owner (directions, hero concepts, adapted sections, mock-ups of any kind) passes four checks first, in this order.
   1. **Made the same way:** drafted with `propose_directions` (local) and shown with `render_sheet` (local) at both sizes, or, where those are not connected, each option built on the shared skeleton and screenshotted at 1440x900 and 390x844, labelled, side by side. Never a hand-drawn mock-up or a one-off image. In the sections and quick tracks the sheet shows each library source beside its adapted rebuild.
   2. **Reviewed:** each option passes `review_design` (local) with zero blockers and none of these minors: `distinct-hero-not-template`, `distinct-no-decorative-glow`, `distinct-no-accent-word-headline`, `distinct-eyebrow-restraint`. A recorded exception (in the direction file, or in a pinned section's spec under "Accepted exceptions") is the only way past one of these minors.
-  3. **Scored blind:** one fresh critic (a subagent that has seen no notes, code or earlier rounds) scores every option from its screenshots only, with `get_critic_brief`; the scores are recorded as a model's, beside the sheet. No subagents available: say the options were not scored blind.
+  3. **Scored blind:** one fresh critic (a subagent that has seen no notes, code or earlier rounds) scores every option from its screenshots only, with `get_studio` topic `critic`; the scores are recorded as a model's, beside the sheet. No subagents available: say the options were not scored blind.
   4. **Owner's scores recorded:** the owner scores each option 1 to 10 and you record each score with `record_taste` (local) (type `score`, `round` naming the gate and the option, `slugs` shown, their words).
   - An option that fails 1 or 2 is fixed and re-run before anyone sees it; a sheet is never sent "for a quick look".
   - **Showing them:** send the sheet, then each option as its own full-size image (desktop, with the phone beside it): a combined sheet is too small to judge. Build the options on one shared skeleton (the same section order, container and tokens) so the owner can combine them by section ("B as the hero, C as the next section"); record the combination as the pick, beside each option's score.
@@ -103,7 +110,7 @@ Seven stages, in order, with loops back when evidence demands it:
 Generic is a design choice made by default. Avoid it deliberately:
 - Run the **swap test**: put a competitor's name in; if the headline and layout still fit, rewrite. Every default you keep (a common font, a hue, a card grid) needs a written reason; choose from the brief, not from a list of bans.
 - Every direction has a **lead element** the niche's default page lacks (a hero object, layout idea, type move or interaction; `get_moves` lists recurring ones with library examples). It sits above the fold, recurs lower on the page, and the sections below the hero differ in structure. [Our take]
-- **The studio method (`get_studio`).** A page earns a point of view: one concept from the subject's own world, tied to an anchor fact, so it could not be moved to another brand. It has one signature moment executed perfectly and everything around it quiet; every static frame reads as a poster; motion runs on one clock in one motion verb, with an idle state and designed reduced-motion and no-JS versions; each section uses a different layout family. Library styles give the art direction for the concept; they are not the concept. The two are not optional halves: the concept without the library's visual language reads as dated; the library's look without a concept reads as a template. The final check is a fresh critic who sees only screenshots and scores Design, Usability, Creativity and Content 8 or above (`get_critic_brief`), on top of the audits.
+- **The studio method (`get_studio`).** A page earns a point of view: one concept from the subject's own world, tied to an anchor fact, so it could not be moved to another brand. It has one signature moment executed perfectly and everything around it quiet; every static frame reads as a poster; motion runs on one clock in one motion verb, with an idle state and designed reduced-motion and no-JS versions; each section uses a different layout family. Library styles give the art direction for the concept; they are not the concept. The two are not optional halves: the concept without the library's visual language reads as dated; the library's look without a concept reads as a template. The final check is a fresh critic who sees only screenshots and scores Design, Usability, Creativity and Content 8 or above (`get_studio` topic `critic`), on top of the audits.
 - **Presence of style, not only absence of slop.** The library's heroes have strong scale contrast and a lead object that fills most of the first screen. Check concepts with `compare_to_library` (local) against their anchors and side by side with their screenshots before the owner sees them. [Our take]
 - **Graphics in the site's own style** (data graphs, diagrams, type as image, SVG motifs and backdrops drawn in code from real content and tokens) need no approval. A product, person, place or scene assembled from shapes is still out (`distinct-real-imagery-and-icons`). `plan_graphics` proposes a kind per section. [Our take]
 - **Paid image generation needs the owner's yes per batch**: show prompt, count, placement, model and a marked placeholder first; record tool, prompt, date, the yes and the licence in assets.md.
@@ -112,9 +119,9 @@ Generic is a design choice made by default. Avoid it deliberately:
 ## 7. Tools (MCP)
 - **Process and rules:** `get_process`, `get_step`, `get_guidelines`, `get_recipe` (at most 3 real tag slugs per call), `get_principles`, `get_trends`, `check_contrast` (set `role` per pair: `text` 4.5:1, `large-text` or `ui` 3:1).
 - **Sections:** `list_library_sections`, then `get_library_section` for each one you use (spec, markup with neutral copy, adaptation slots, the shared CSS and JS).
-- **Library:** `list_tags` first (pass slugs, not sentences), `search_sites` (`{}` returns the library size), `get_site`, `get_design_system`, `find_similar`, `find_by_color`, `compare`, `recommend`, `get_craft`, `get_moves`.
-- **Studio method:** `get_studio(topic?, section?)` (concepts, art-direction, typography, layout, motion, engine, nextjs, astro, webgl, patterns, content, quality, quality-bar), `get_critic_brief`.
-- **Making:** `get_base`, `get_backdrop`, `plan_graphics`.
+- **Library:** `list_tags` first (pass slugs, not sentences), `search_sites` (`{}` returns the library size), `get_site` (`format`: `tokens`, `css` or `design-md` for a reference's design system), `find_similar`, `find_by_color`, `compare`, `recommend`, `get_craft`, `get_moves`.
+- **Studio method:** `get_studio(topic?, section?)` (concepts, art-direction, typography, layout, motion, engine, nextjs, astro, webgl, patterns, content, quality, quality-bar, critic: the brief and rubric for a fresh critic).
+- **Making:** `get_base` (`backdrop` for a code-made full-bleed backdrop), `plan_graphics`.
 
 
 - **Checking:** the manual review in `references/MANUAL-REVIEW.md` (the local server's `review_design` (local) runs the same checks automatically). Check that the page actually loaded before you trust any report.
@@ -123,7 +130,7 @@ Generic is a design choice made by default. Avoid it deliberately:
 ## 8. Definition of done (whole project)
 - All gates of the executed steps are met; skipped steps are noted.
 - Zero blocker failures from `review_design` (local) on the live build, desktop and mobile; manual checks done and recorded.
-- A fresh critic, from screenshots of a production build only, scores every category 8 or above (`get_critic_brief`); the scores are recorded as a model's, not the owner's.
+- A fresh critic, from screenshots of a production build only, scores every category 8 or above (`get_studio` topic `critic`); the scores are recorded as a model's, not the owner's.
 - The owner confirmed the brief and picked the direction from the sheet.
 - Artifacts are in `design/`; tokens and DESIGN.md match the build.
 

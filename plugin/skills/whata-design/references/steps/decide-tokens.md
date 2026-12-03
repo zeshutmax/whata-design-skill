@@ -18,7 +18,7 @@ Applies only when the owner and you chose the sprint track. In lean and full tra
 - type-color-studies is replaced by the draft tokens in direction-matrix.md and the chosen hero: start from them, then verify every pair again and freeze. direction-decision.md comes from decide-choose earlier on Day 5. Font sourcing and the per-OS warning above apply, because the sprint has no explore-type-color step.
 ## Tools
 - `check_contrast`: all pairs; pass role text (default, 4.5:1), large-text (3:1) or ui (3:1) for each pair
-- `get_design_system`: for the format of reference DESIGN.md files
+- `get_site`: format design-md: the format of a reference's DESIGN.md
 ## Output template
 ```markdown
 # Design tokens
