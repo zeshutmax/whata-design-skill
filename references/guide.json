@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-03T12:12:27.305Z",
+  "builtAt": "2026-12-03T12:40:04.788Z",
   "process": {
     "version": 2,
     "notes": "The spine of the Learn library. Stages and steps are data; lessons, templates and style guides attach to steps by slug. `inputs` and `outputs` are named artifacts: every input must be produced by an earlier step in the full track. `uses` lists library or MCP tools relevant to the step. `sources` are ids in content/learn/sources.json. `loops` record where the process is expected to go back. `tracks` are shorter paths through the same steps; a track may skip steps, in which case their artifacts are marked not applicable. A track may also list `replaces`: for each step it runs, an input the track skips is named with the artifact that carries it in this track (`by`, one artifact or a list, produced by an earlier step of the track or by the step itself) or with `by: null` when the input is dropped, and `how` says what to write instead. validate-process.mjs checks that every input of a track step is produced in the track or listed in `replaces`.",

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base kit (whata.design)</title>
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js" defer></script>
+</head>
+<body>
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-header">
+  <div class="k-container k-header__bar">
+    <a class="k-logo" href="/">Fieldnote</a>
+    <button class="k-menu-btn" type="button" aria-expanded="false" aria-controls="k-nav" hidden>Menu</button>
+    <nav class="k-nav" id="k-nav" aria-label="Main">
+      <ul>
+        <li><a href="#section-1">Features</a></li>
+        <li><a href="#section-2">How it works</a></li>
+        <li><a href="#section-3">Questions</a></li>
+        <li><a class="k-btn" href="#action">Book a repair</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="k-hero k-hero--split" aria-labelledby="hero-title">
+  <div class="k-container">
+    <div>
+      <h1 id="hero-title">Repair bookings without the phone tag</h1>
+      <p class="k-lead">Customers pick a slot, describe the fault and get a price range before they come in.</p>
+      <div class="k-actions"><a class="k-btn" href="#action">Book a repair</a><a class="k-btn k-btn--ghost" href="#top">See prices</a></div>
+    </div>
+    <figure class="k-media"><figcaption>Booking calendar preview</figcaption></figure>
+  </div>
+</section>
+<section class="k-section" id="section-1" aria-labelledby="features-title">
+  <div class="k-container">
+    <h2 id="features-title">What you get</h2>
+    <ul class="k-grid">
+      <li><h3>Slots you control</h3><p>Set the hours you take repairs and how long each kind takes.</p></li>
+      <li><h3>Price ranges up front</h3><p>Set the hours you take repairs and how long each kind takes.</p></li>
+      <li><h3>Reminders by email</h3><p>Set the hours you take repairs and how long each kind takes.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="k-section k-section--surface" id="section-2" aria-labelledby="steps-title">
+  <div class="k-container">
+    <h2 id="steps-title">How it works</h2>
+    <ol class="k-steps">
+      <li><div><h3>Customer picks a slot</h3><p>It takes about a minute.</p></div></li>
+      <li><div><h3>They describe the fault</h3><p>It takes about a minute.</p></div></li>
+      <li><div><h3>You confirm the price</h3><p>It takes about a minute.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="k-section" aria-labelledby="facts-title">
+  <div class="k-container">
+    <h2 id="facts-title">In numbers</h2>
+    <dl class="k-facts">
+      <div><dt>shops using it</dt><dd>12</dd></div>
+      <div><dt>shops using it</dt><dd>340</dd></div>
+      <div><dt>shops using it</dt><dd>5</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="k-section" id="section-3" aria-labelledby="faq-title">
+  <div class="k-container k-split">
+    <h2 id="faq-title">Questions</h2>
+    <div class="k-faq">
+      <details><summary>Do customers need an account?</summary><div><p>No. They book with a name and an email address.</p></div></details>
+      <details><summary>Can I set my own prices?</summary><div><p>No. They book with a name and an email address.</p></div></details>
+    </div>
+  </div>
+</section>
+<section class="k-section k-section--surface" id="action" aria-labelledby="form-title">
+  <div class="k-container k-split">
+    <div><h2 id="form-title">Ask us</h2><p>We reply within one working day.</p></div>
+    <form class="k-form" action="#" method="post" data-no-backend>
+      <div class="k-field">
+        <label for="f-name">Your name</label>
+        <input class="k-input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error" data-error="Enter your name">
+        <p class="k-error" id="f-name-error"></p>
+      </div>
+      <div class="k-field">
+        <label for="f-email">Email address</label>
+        <p class="k-hint" id="f-email-hint">We only use it to reply.</p>
+        <input class="k-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-hint f-email-error" data-error="Enter an email address like name@example.com">
+        <p class="k-error" id="f-email-error"></p>
+      </div>
+      <div class="k-field">
+        <label for="f-msg">Message</label>
+        <textarea class="k-input" id="f-msg" name="message" aria-describedby="f-msg-error"></textarea>
+        <p class="k-error" id="f-msg-error"></p>
+      </div>
+      <div><button class="k-btn" type="submit">Send message</button></div>
+      <p class="k-status" role="status"></p>
+    </form>
+  </div>
+</section>
+<section class="k-section k-cta" aria-labelledby="cta-title">
+  <div class="k-container">
+    <h2 id="cta-title">Book your next repair in two minutes</h2>
+    <div class="k-actions"><a class="k-btn" href="#action">Book a repair</a></div>
+  </div>
+</section>
+</main>
+<footer class="k-footer">
+  <div class="k-container">
+    <div class="k-footer__cols">
+      <div><p class="k-logo">Fieldnote</p><p>Booking software for repair shops.</p></div>
+      <nav aria-labelledby="ft-1"><h2 id="ft-1">Company</h2><ul><li><a href="#top">About</a></li><li><a href="#top">Contact</a></li></ul></nav>
+      <nav aria-labelledby="ft-2"><h2 id="ft-2">Company</h2><ul><li><a href="#top">Prices</a></li><li><a href="#top">Privacy</a></li></ul></nav>
+    </div>
+    <p class="k-footer__small">Fieldnote Ltd, 12 Mill Lane, Leeds. 2026.</p>
+  </div>
+</footer>
+</body>
+</html>

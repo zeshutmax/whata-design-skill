@@ -5,7 +5,7 @@ a Quality Bar of testable rules, recipes that keep bold styles accessible, and n
 
 - What it is and how it works: https://whata.design/skill/
 - The library it is built on: https://whata.design/library/
-- Version: 2026-12-03 (b532a15)
+- Version: 2026-12-03 (6a947cf)
 
 ## Install
 
@@ -22,6 +22,15 @@ git clone https://github.com/zeshutmax/whata-design-skill .claude/skills/whata-d
 ```
 
 Then ask Claude to design or review a homepage; the skill loads when the task matches. Update with `git pull` in that folder.
+
+Or as a Claude Code plugin, with the MCP server included (it asks for your free key from https://whata.design/mcp/):
+
+```bash
+claude plugin marketplace add zeshutmax/whata-design-skill
+claude plugin install whata-design@whata-design
+```
+
+Then run `/plugin configure whata-design@whata-design` inside Claude Code to enter the key.
 
 Other agents: point them at `SKILL.md` and let them read `references/` as the steps ask.
 

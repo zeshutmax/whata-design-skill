@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "whata": {
+      "type": "http",
+      "url": "https://mcp.whata.design/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.whata_key}"
+      }
+    }
+  }
+}

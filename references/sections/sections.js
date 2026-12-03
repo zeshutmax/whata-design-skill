@@ -397,4 +397,193 @@
       document.addEventListener("click", (e) => { if (isOpen && !pill.contains(e.target)) set(false); });
     }
   }
+
+  // ── butter-wordmark-footer ──
+  {
+    // ── butter-wordmark-footer: fit the name into the letter box, and the colour's pause ──
+    document.querySelectorAll(".bw").forEach((sec) => {
+      const svg = sec.querySelector(".bw-svg"), word = sec.querySelector(".bw-word");
+      const reg = sec.querySelector(".bw-reg"), btn = sec.querySelector(".bw-pause");
+      if (!svg || !word) return;
+      // Scale the word's ink box to the source's letter box: 1750.6 wide, left edge at x 61.5, bottom at
+      // y 509.1. A word with a taller shape than "Butter" grows the viewBox upward; the shadows follow.
+      const [bx, by, bw, bh] = svg.dataset.box.split(" ").map(Number);
+      const fit = () => {
+        const cs = getComputedStyle(word), size = 400, track = (parseFloat(cs.letterSpacing) || 0) / (parseFloat(cs.fontSize) || size);
+        const ctx = document.createElement("canvas").getContext("2d");
+        ctx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+        if ("letterSpacing" in ctx) ctx.letterSpacing = `${track * size}px`;
+        const m = ctx.measureText(word.textContent.trim());
+        const left = -m.actualBoundingBoxLeft, right = m.actualBoundingBoxRight, top = -m.actualBoundingBoxAscent, bottom = m.actualBoundingBoxDescent;
+        if (!(right - left > 0)) return;
+        const s = bw / (right - left), tx = bx - left * s, ty = by + bh - bottom * s;
+        word.style.fontSize = `${+(size * s).toFixed(2)}px`;
+        word.setAttribute("x", +tx.toFixed(2)); word.setAttribute("y", +ty.toFixed(2));
+        const inkTop = by + bh - (bottom - top) * s, vy = Math.min(0, inkTop - by);
+        svg.setAttribute("viewBox", `0 ${+vy.toFixed(1)} 1867 ${+(800 - vy).toFixed(1)}`);
+        // The registered mark sits at the letters' right edge, its top 26.1% down the letters' ink height.
+        if (reg) reg.setAttribute("transform", `translate(${bx + bw} ${(inkTop + .261 * (by + bh - inkTop)).toFixed(1)})`);
+      };
+      if (document.fonts) document.fonts.load(`400 40px ${getComputedStyle(word).fontFamily.split(",")[0]}`, word.textContent).then(fit, fit);
+      else fit();
+      // The colour turns once every 5 s; a Pause control (WCAG 2.2.2) unless reduced motion keeps it still.
+      if (reduce || !btn) return;
+      const text = btn.querySelector(".bw-pause-text");
+      btn.hidden = false;
+      btn.addEventListener("click", () => {
+        const paused = sec.classList.toggle("is-paused");
+        text.textContent = paused ? "Play colour" : "Pause colour";
+      });
+    });
+  }
+
+  // ── stripe-menu-header ──
+  {
+    // ── stripe-menu-header: hover intent, keyboard, panel switching, the phone sheet ──
+    // Timings are the measured ones (spec.md): open 100 ms after the pointer rests on a trigger, close 40 ms after it
+    // leaves the bar and panel, the bar card stays 250 ms while the panel closes. Under reduced motion CSS drops every
+    // transition and the waits that only serve an animation are 0.
+    for (const root of document.querySelectorAll(".sm")) {
+      const head = root.querySelector(".sm-head"), nav = root.querySelector(".sm-nav"), bar = root.querySelector(".sm-bar");
+      const popup = root.querySelector(".sm-popup"), vp = root.querySelector(".sm-vp");
+      const panels = [...root.querySelectorAll(".sm-panel")];
+      const triggers = [...root.querySelectorAll(".sm-trigger[data-menu]")];
+      const mtriggers = [...root.querySelectorAll(".sm-mtrigger[data-menu]")];
+      const burger = root.querySelector(".sm-burger"), back = root.querySelector(".sm-back"), strip = root.querySelector(".sm-strip");
+      const phone = matchMedia("(max-width: 939px)");
+      const pageUse = root.matches(".sm--page, .sm--fixed");
+      let current = null, sub = null, openTimer = 0, closeTimer = 0, closingTimer = 0, hoverOpenedAt = 0;
+
+      // room under the bar: the frame's bottom in the check page, the viewport's on a real page
+      const measure = () => {
+        const b = bar.getBoundingClientRect();
+        const bottom = pageUse ? innerHeight : root.getBoundingClientRect().bottom;
+        root.style.setProperty("--sm-avail", Math.max(200, bottom - b.bottom) + "px");
+        if (pageUse) root.style.setProperty("--sm-ov-top", Math.max(0, b.bottom) + "px");
+        root.style.setProperty("--sm-head-h", head.offsetHeight + "px");
+      };
+      const panelOf = (key) => panels.find((p) => p.dataset.menu === key);
+      const sizeTo = (p) => vp.style.setProperty("--sm-h", p.offsetHeight + "px");
+
+      const show = (key) => {
+        measure();
+        const idx = panels.indexOf(panelOf(key));
+        const fresh = !current;
+        if (fresh) popup.classList.add("is-instant"); // a first open shows the panel in place; switching slides
+        panels.forEach((p, i) => { p.classList.toggle("is-active", i === idx); p.dataset.side = i < idx ? "before" : "after"; });
+        sizeTo(panels[idx]);
+        current = key;
+        triggers.forEach((t) => t.setAttribute("aria-expanded", String(t.dataset.menu === key)));
+        clearTimeout(closingTimer);
+        root.classList.remove("is-closing");
+        root.classList.add("is-open");
+        if (fresh) requestAnimationFrame(() => requestAnimationFrame(() => popup.classList.remove("is-instant")));
+      };
+      const close = (focusTrigger) => {
+        if (!current) return;
+        const t = triggers.find((x) => x.dataset.menu === current);
+        current = null;
+        triggers.forEach((x) => x.setAttribute("aria-expanded", "false"));
+        root.classList.remove("is-open");
+        root.classList.add("is-closing");
+        clearTimeout(closingTimer);
+        closingTimer = setTimeout(() => { root.classList.remove("is-closing"); if (!current) panels.forEach((p) => p.classList.remove("is-active")); }, reduce ? 0 : 250);
+        if (focusTrigger && t) t.focus();
+      };
+
+      // desktop: hover intent with a mouse, click or Enter/Space on the button, Escape back to the button
+      for (const t of triggers) {
+        t.addEventListener("pointerenter", (e) => {
+          if (e.pointerType !== "mouse" || phone.matches) return;
+          clearTimeout(closeTimer); clearTimeout(openTimer);
+          openTimer = setTimeout(() => { if (current !== t.dataset.menu) { hoverOpenedAt = performance.now(); show(t.dataset.menu); } }, 100);
+        });
+        t.addEventListener("pointerleave", () => clearTimeout(openTimer));
+        t.addEventListener("click", () => {
+          clearTimeout(openTimer);
+          if (current !== t.dataset.menu) show(t.dataset.menu);
+          else if (performance.now() - hoverOpenedAt > 500) close(); // a click right after hover-open keeps it open
+        });
+      }
+      nav.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse" || phone.matches) return;
+        clearTimeout(openTimer); clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => close(), 40);
+      });
+      nav.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+      // keyboard order as in the source: Tab from an open trigger enters its panel; Tab off the panel's end goes on to
+      // the next item in the bar and closes; Shift+Tab off the panel's start returns to the trigger
+      const focusables = (el) => [...el.querySelectorAll("a[href], button:not([hidden])")];
+      for (const t of triggers) t.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab" || e.shiftKey || current !== t.dataset.menu || phone.matches) return;
+        const first = focusables(panelOf(current))[0];
+        if (first) { e.preventDefault(); first.focus(); }
+      });
+      popup.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab" || !current || phone.matches) return;
+        const list = focusables(panelOf(current)), t = triggers.find((x) => x.dataset.menu === current);
+        if (!e.shiftKey && document.activeElement === list[list.length - 1]) {
+          const inBar = focusables(bar).filter((x) => x.offsetParent);
+          const next = inBar[inBar.indexOf(t) + 1];
+          if (next) { e.preventDefault(); close(); next.focus(); }
+        } else if (e.shiftKey && document.activeElement === list[0]) { e.preventDefault(); t.focus(); }
+      });
+      nav.addEventListener("focusout", (e) => { if (current && e.relatedTarget && !nav.contains(e.relatedTarget)) close(); });
+
+      // phones: the burger opens the sheet; a menu slides over it; Back returns
+      const subClose = (focus) => {
+        if (!sub) return;
+        const p = panelOf(sub), t = mtriggers.find((x) => x.dataset.menu === sub);
+        p.classList.remove("is-active"); p.dataset.side = "leave";
+        setTimeout(() => { if (!p.classList.contains("is-active")) p.dataset.side = "after"; }, reduce ? 0 : 500);
+        sub = null;
+        root.classList.remove("is-sub");
+        back.hidden = true;
+        t.setAttribute("aria-expanded", "false");
+        if (focus) t.focus();
+      };
+      const sheet = (open, focusBurger) => {
+        measure();
+        if (!open) subClose(false);
+        root.classList.toggle("is-sheet", open);
+        burger.setAttribute("aria-expanded", String(open));
+        if (!open && focusBurger) burger.focus();
+      };
+      burger.addEventListener("click", () => sheet(burger.getAttribute("aria-expanded") !== "true"));
+      for (const t of mtriggers) {
+        t.addEventListener("click", () => {
+          const p = panelOf(t.dataset.menu);
+          panels.forEach((x) => { if (x !== p) { x.classList.remove("is-active"); x.dataset.side = "after"; } });
+          p.dataset.side = "after";
+          p.scrollTop = 0;
+          requestAnimationFrame(() => p.classList.add("is-active"));
+          sub = t.dataset.menu;
+          root.classList.add("is-sub");
+          back.hidden = false;
+          t.setAttribute("aria-expanded", "true");
+          back.focus();
+        });
+      }
+      back.addEventListener("click", () => subClose(true));
+
+      root.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (current) close(true);
+        else if (sub) subClose(true);
+        else if (root.classList.contains("is-sheet")) sheet(false, true);
+      });
+
+      // the strip's dismiss: rows collapse in 400 ms, focus moves to the wordmark
+      root.querySelector(".sm-strip-x")?.addEventListener("click", () => {
+        strip.classList.add("is-gone");
+        root.querySelector(".sm-logo").focus();
+        setTimeout(() => { strip.hidden = true; measure(); }, reduce ? 0 : 400);
+      });
+
+      phone.addEventListener("change", () => { close(); subClose(false); sheet(false); });
+      addEventListener("resize", () => { measure(); if (current) sizeTo(panelOf(current)); }, { passive: true });
+      if (pageUse) addEventListener("scroll", () => { root.classList.toggle("is-scrolled", scrollY > 0); if (current || root.classList.contains("is-sheet")) measure(); }, { passive: true });
+      measure();
+    }
+  }
 })();

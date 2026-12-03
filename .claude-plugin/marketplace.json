@@ -1,0 +1,17 @@
+{
+  "name": "whata-design",
+  "owner": {
+    "name": "whata.design",
+    "url": "https://whata.design"
+  },
+  "description": "The whata.design design skill and MCP server for Claude Code.",
+  "plugins": [
+    {
+      "name": "whata-design",
+      "source": "./plugin",
+      "description": "Design homepages from real, measured sites: process, rules, recipes and the library over MCP.",
+      "version": "1.20261203.0",
+      "category": "design"
+    }
+  ]
+}
