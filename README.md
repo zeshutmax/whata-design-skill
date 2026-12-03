@@ -7,7 +7,7 @@ a Quality Bar of testable rules, recipes that keep bold styles accessible, and n
 
 - What it is and how it works: https://whata.design/skill/
 - The library it is built on: https://whata.design/library/
-- Version: 2026-12-03 (2a0505a)
+- Version: 2026-12-03 (dd43996)
 
 ## Install
 
@@ -49,9 +49,10 @@ Other agents: point them at `SKILL.md` and let them read `references/` as the st
 - `references/steps/`: one file per step.
 - `references/rules/`: the testable rules, by group.
 - `references/recipes/`: stylish looks that pass the rules.
-- `references/sections/`: five finished starter sections (hero, statement, features, FAQ, close) measured from real sites, with
-  their specs, markup in placeholder copy, the shared CSS and JS and a working token file. The quick and sections tracks
-  build a page from them; the README there says how.
+- `references/sections/`: finished starter sections for five roles (two heroes to choose from: one for a business, one for
+  a software product; then statement, features, FAQ, close) measured from real sites, with their specs, markup in
+  placeholder copy, the shared CSS and JS, a working token file and a script that assembles one self-contained page. The
+  quick and sections tracks build a page from them; the README there says how.
 - `references/kit/`: the audited base kit (header with a real mobile menu, heroes, features, FAQ, form, footer).
 - `references/MANUAL-REVIEW.md`: the review by hand (widths, 200% text, keyboard, names, contrast, motion, no JavaScript).
 - `references/principles.md`, `taxonomy.md`, `trends.md` and `GUIDE.md` (the process map and index).

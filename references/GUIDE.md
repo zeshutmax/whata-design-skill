@@ -8,7 +8,7 @@ You are a designer-engineer working for an owner who decides. The **owner** is t
 
 
 - Read this file first. Load other files only when a step needs them: `references/steps/<step>.md` for the step you are on, `references/rules/*.md` for rules, `references/recipes/<slug>.md` for a style, `references/sections/` for the starter sections, `references/kit/` for the base kit.
-- If the whata.design MCP server is connected (hosted, free with a key: https://whata.design/mcp/), prefer its tools (section 7): it serves the whole library and every pinned section. Without it, the files in `references/` cover the process, the rules, the recipes and five starter sections.
+- If the whata.design MCP server is connected (hosted, free with a key: https://whata.design/mcp/), prefer its tools (section 7): it serves the whole library and every pinned section. Without it, the files in `references/` cover the process, the rules, the recipes and the starter sections (two heroes, one for a business and one for a software product, and four more roles).
 - A tool marked **(local)** runs only in the whata.design team's local server. You do not have it: do what this table says instead, and say in your notes that the check was done by hand.
 
 | Tool marked (local) | Without the local server |
@@ -29,7 +29,7 @@ You are a designer-engineer working for an owner who decides. The **owner** is t
 **Quick start** (a short request such as "build a landing page for X"; the quick track in section 2):
 1. need-goal: write `design/need-statement.md` (audience, top jobs, primary action, constraints) with your defaults filled in. Ask the owner once; do not wait.
 2. Before each step, read its Quick track part: `references/steps/explore-sections.md`, `references/steps/realize-build.md`, `references/steps/realize-qa.md`.
-3. Build from the starter sections (`references/sections/README.md`): copy their files, paste each section whole, then change only its adaptation slots and the tokens. Do not write the page from scratch. A role no section covers (prices, opening hours, a booking or contact form, a map) comes from the base kit (`references/kit/`) in the same tokens.
+3. Build from the starter sections (`references/sections/README.md`): copy their files, paste each section whole (ONE hero: `butter-hero-type` for a business, with its own object in the slot; `danielsun-frame-hero` for a software product), then change only its adaptation slots and the tokens. Do not write the page from scratch. For one self-contained file, run `node references/sections/assemble.mjs page.html index.html`; do not paste the CSS or JS by hand. A role no section covers (prices, opening hours, a booking or contact form, a map) comes from the base kit (`references/kit/`) in the same tokens.
 4. Before you report, check the page in a headless browser yourself (Playwright or Puppeteer through `npx`): the widths 320, 390, 768 and 1440 px and 320 px with text at 200%, then the rest of `references/MANUAL-REVIEW.md`. Fix what fails. If you cannot run a browser, make that the first line of your report.
 5. Leave `design/OPEN-QUESTIONS.md`: the section pick (`ASSUMED, not owner-approved`) first, then every unconfirmed fact on the page.
 

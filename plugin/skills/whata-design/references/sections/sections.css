@@ -12,6 +12,38 @@ button, input { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip:focus { position: fixed; z-index: 300; left: 16px; top: 16px; width: auto; height: auto; clip: auto; padding: 10px 14px; border-radius: 8px; background: #1e1e1e; color: #fff; }
 .accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -.01em; }
+/* ── butter-hero-type: header bars ─────────────────────────────── */
+/* the bars float over the hero and scroll away with it (absolute: the rebuild always set it inline) */
+.bh-header { position: absolute; z-index: 200; top: 24px; left: 96px; right: 96px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; text-align: left; }
+.bh-bar { pointer-events: auto; display: flex; align-items: center; gap: 25px; min-height: 64px; padding: 0 24px; border-radius: 16px; background: rgba(240, 240, 240, .85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 18px; line-height: 27px; }
+.bh-bar--right { padding: 0 8px 0 20px; gap: 18px; }
+.bh-logo { font-weight: 600; font-size: 24px; letter-spacing: -.04em; margin-right: 26px; white-space: nowrap; }
+.bh-nav { display: flex; align-items: center; gap: 25px; }
+.bh-bar a:not(.bh-logo):not(.bh-primary):hover { opacity: .6; }
+.bh-primary { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 8px; background: #1e1e1e; color: #fafafa; white-space: nowrap; }
+.bh-primary:hover { background: #000; }
+/* phone menu (up to 1100 px, once sections.js has run): the links fold into a Menu button in the left bar, which opens
+   them as an opaque sheet under the bars; Login moves into the sheet. Without the script the links stay and the bars wrap. */
+.bh-menu-btn { display: none; align-items: center; min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: rgba(15, 15, 15, .06); font: 400 18px/1 var(--font-display); cursor: pointer; white-space: nowrap; }
+.bh-menu-btn::after { content: ""; width: 7px; height: 7px; margin: -3px 0 0 9px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.bh-menu-btn[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.bh-link--login { display: none; }
+/* ── butter-hero-type: the hero ────────────────────────────────── */
+.bh-hero { position: relative; min-height: 100svh; padding-top: var(--bh-head-top, 358px); text-align: center; background: linear-gradient(#d9d9d9, #f7f7f7 70%); overflow: hidden; }
+.bh-object { position: absolute; inset: 0 0 auto 0; height: var(--bh-object-h, 330px); }
+/* the object (slot): one picture or drawing, centred and standing on the bottom of the object box, clear of the bars */
+.bh-object > :is(img, svg, picture, canvas, video) { position: absolute; left: 50%; bottom: 16px; width: auto; height: calc(100% - 112px); max-width: calc(100% - 32px); transform: translateX(-50%); object-fit: contain; }
+.bh-thing .bh-page { fill: #fff; stroke: rgba(15, 15, 15, .22); stroke-width: 1.5; stroke-linejoin: round; }
+.bh-thing .bh-edge { fill: #e6e6e6; stroke: rgba(15, 15, 15, .22); stroke-width: 1.5; stroke-linejoin: round; }
+.bh-thing .bh-ln { fill: none; stroke: rgba(15, 15, 15, .18); stroke-width: 4; stroke-linecap: round; }
+.bh-thing .bh-ln--ink { stroke: #0f0f0f; stroke-width: 7; }
+.bh-h1 { position: relative; margin: 0 auto; max-width: 1300px; padding: 0 24px; font-size: clamp(46px, 7.47vw, 107.6px); line-height: .99; letter-spacing: .0032em; font-weight: 400; overflow-wrap: break-word; }
+.bh-sub { position: relative; margin: 34px auto 0; max-width: 640px; padding: 0 24px; font-size: 24px; line-height: 1.35; }
+.bh-cta { position: relative; display: inline-flex; align-items: center; height: 48px; margin-top: 24px; padding: 0 28px; border-radius: 8px; background: #1e1e1e; color: #fff; font-size: 16px; }
+.rise { opacity: 0; transform: translateY(24px); animation: rise 700ms var(--ease-out) forwards; }
+.rise--2 { animation-delay: 120ms; }
+.rise--3 { animation-delay: 240ms; }
+@keyframes rise { to { opacity: 1; transform: none; } }
 /* ── butter-statement ──────────────────────────────────────────── */
 .bs { display: flex; align-items: center; justify-content: center; min-height: 100svh; padding: 40px 24px; }
 .bs-h2 { margin: 0; max-width: 1078px; overflow-wrap: anywhere; text-align: center; font-size: clamp(32px, 4.2vw, 60.4px); line-height: .97; letter-spacing: -.03em; font-weight: 400; } /* source +.006em in DieGrotesk; Inter Tight is wider, so tracking is set to match the measured 3-line width */
@@ -65,10 +97,28 @@ button, input { font: inherit; color: inherit; }
 .bracket:hover::before, .bracket:focus-visible::before { width: calc(100% + 2px); }
 /* ── responsive ────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
+  .bh-header { left: 24px; right: 24px; }
+  .bh-header:not(.bh-js) { flex-wrap: wrap; }
+  .bh-header:not(.bh-js) .bh-bar, .bh-header:not(.bh-js) .bh-nav { flex-wrap: wrap; row-gap: 4px; }
+  .bh-header:not(.bh-js) .bh-bar { padding-block: 8px; }
+  .bh-js .bh-bar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(240, 240, 240, .96); } /* a backdrop filter would hold the sheet inside the bar */
+  .bh-js .bh-bar:not(.bh-bar--right) { flex-wrap: wrap; gap: 12px; padding-block: 6px; }
+  .bh-js .bh-menu-btn { display: inline-flex; }
+  .bh-js .bh-nav, .bh-js .bh-sec { display: none; }
+  .bh-js.is-open .bh-nav { position: absolute; z-index: 1; top: calc(100% + 8px); left: 0; right: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 8px; border-radius: 16px; background: #f7f7f7; box-shadow: 0 0 0 1px rgba(15, 15, 15, .1); pointer-events: auto; }
+  .bh-js.is-open .bh-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; }
+  .bh-js.is-open .bh-nav a:hover { opacity: 1; background: rgba(15, 15, 15, .06); }
   .bf { padding: 96px 24px; }
   .bf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
 }
 @media (max-width: 760px) {
+  .bh-header { top: 12px; left: 12px; right: 12px; }
+  .bh-hero { --bh-object-h: 260px; --bh-head-top: 284px; }
+  .bh-bar { min-height: 52px; padding: 0 14px; border-radius: 14px; }
+  .bh-js .bh-bar--right { display: none; } /* the hero's own button is the action on a phone; Login is in the sheet */
+  .bh-bar--right { padding: 0 6px; }
+  .bh-logo { margin-right: 0; }
+  .bh-sub { font-size: 19px; margin-top: 20px; }
   .bf-head { flex-direction: column; align-items: flex-start; }
   .bf-head .ghost { max-width: 100%; height: auto; min-height: 48px; padding-block: 8px; white-space: normal; } /* wraps at 200% text instead of scrolling */
   .bf-grid { grid-template-columns: minmax(0, 1fr); }
@@ -76,6 +126,7 @@ button, input { font: inherit; color: inherit; }
   .fc-h2 { letter-spacing: -.045em; } /* -.06em makes letters touch below ~60 px */
 }
 @media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; opacity: 1; transform: none; }
   .js .bs .w { filter: none; opacity: 1; }
   .js .bs .chip { transform: none; }
   .js .bf-item { opacity: 1; transform: none; transition: none; }

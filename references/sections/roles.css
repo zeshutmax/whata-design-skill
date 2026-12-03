@@ -173,6 +173,27 @@
 .ds .gloss--sm { min-height: 36px; padding: 0 14px; }
 .ds .df-h1 { margin-top: 0; }
 
+/* ── butter-hero-type (starter hero for a business, 2026-12-03): the floating bars, the object box and the type keep their
+   geometry. The canvas keeps the source's fade from a darker top into the ground, in the system's colours (the dim
+   surface into the ground); the bars take the surface, the name the lead size, the links and Menu the body size, the
+   bar's button the primary role (compact: it loses height, not font size), and the open sheet is opaque ground ── */
+.ds .bh-hero { background: linear-gradient(var(--ds-surface-dim), var(--ds-ground) 70%); }
+.ds .bh-bar { background: color-mix(in srgb, var(--ds-surface) 85%, transparent); color: var(--ds-ink); font: 500 var(--ds-body-size)/1.5 var(--ds-font-sans); letter-spacing: 0; }
+.ds .bh-logo { font: 600 var(--ds-lead-size)/1.2 var(--ds-font-sans); letter-spacing: -.02em; color: var(--ds-ink); }
+.ds .bh-bar a:not(.bh-logo):not(.bh-primary):hover { opacity: 1; color: var(--ds-muted); }
+.ds .bh-bar .bh-primary { min-height: 40px; padding: 0 16px; }
+.ds .bh-menu-btn { border-radius: var(--ds-r-control); background: var(--ds-surface); box-shadow: inset 0 0 0 1px var(--ds-line-strong); color: var(--ds-ink); font: 500 var(--ds-button-size)/1 var(--ds-font-sans); }
+.ds .bh-thing .bh-page { fill: var(--ds-surface); stroke: var(--ds-line-strong); }
+.ds .bh-thing .bh-edge { fill: var(--ds-surface-dim); stroke: var(--ds-line-strong); }
+.ds .bh-thing .bh-ln { stroke: color-mix(in srgb, var(--ds-line-strong) 40%, var(--ds-surface)); }
+.ds .bh-thing .bh-ln--ink { stroke: var(--ds-ink); }
+@media (max-width: 1100px) {
+  .ds .bh-js .bh-bar { background: color-mix(in srgb, var(--ds-surface) 96%, transparent); }
+  .ds .bh-js.is-open .bh-nav { border-radius: var(--ds-r-media); background: var(--ds-ground); box-shadow: 0 0 0 1px var(--ds-line-strong); }
+  .ds .bh-js.is-open .bh-nav a { border-radius: var(--ds-r-control); color: var(--ds-ink); }
+  .ds .bh-js.is-open .bh-nav a:hover { background: var(--ds-surface); color: var(--ds-ink); }
+}
+
 /* ── chapter role: a section that opens a new chapter takes .ds-chapter (the project names its openers) ── */
 .ds .ds-chapter { padding-top: var(--ds-chapter-y); }
 

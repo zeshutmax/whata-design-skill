@@ -64,4 +64,16 @@
     head.addEventListener("keydown", (e) => { if (e.key === "Escape" && head.classList.contains("is-open")) { set(false); btn.focus(); } });
     matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches) set(false); });
   }
+
+  // ── butter-hero-type: up to 1100 px the links fold into a Menu button that opens them as a sheet under the bars ──
+  for (const head of document.querySelectorAll(".bh-header")) {
+    const btn = head.querySelector(".bh-menu-btn"), nav = head.querySelector(".bh-nav");
+    if (!btn || !nav) continue;
+    head.classList.add("bh-js"); btn.hidden = false;
+    const set = (open) => { head.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    head.addEventListener("keydown", (e) => { if (e.key === "Escape" && head.classList.contains("is-open")) { set(false); btn.focus(); } });
+    document.addEventListener("click", (e) => { if (head.classList.contains("is-open") && !head.contains(e.target)) set(false); });
+    matchMedia("(min-width: 1101px)").addEventListener("change", (m) => { if (m.matches) set(false); });
+  }
 })();

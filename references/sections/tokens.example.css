@@ -1,4 +1,4 @@
-/* A complete, neutral design system for the starter sections: every --ds-* token roles.css and the five sections read
+/* A complete, neutral design system for the starter sections: every --ds-* token roles.css and the sections read
    (TOKENS.md lists what each one does). Load it after the font line and before sections.css and roles.css, and put the
    class `ds` on <body>. Replace the values with the client's system; keep the checks:
    - text: ink, muted, subtle and the accent are 4.5:1 or more on the ground, the surface and the dim surface
@@ -44,9 +44,11 @@
   /* the page itself takes the system too */
   background: var(--ds-ground); color: var(--ds-ink); font: 400 var(--ds-body-size)/var(--ds-body-lh) var(--ds-font-sans);
 }
+/* The display steps suit butter-hero-type, whose h1 is one line of very large type (2.5, 4 and 6rem). With
+   danielsun-frame-hero, a three-line sentence, step it to 3rem from 768 px and 4rem from 1280 px instead. */
 @media (min-width: 768px) {
-  .ds { --ds-display-size: 3rem; --ds-statement-size: 2.75rem; --ds-h2-size: 2.25rem; --ds-gutter: 24px; --ds-section-y: 96px; --ds-chapter-y: 128px; --ds-bridge-y: 120px; }
+  .ds { --ds-display-size: 4rem; --ds-statement-size: 2.75rem; --ds-h2-size: 2.25rem; --ds-gutter: 24px; --ds-section-y: 96px; --ds-chapter-y: 128px; --ds-bridge-y: 120px; }
 }
 @media (min-width: 1280px) {
-  .ds { --ds-display-size: 4rem; --ds-statement-size: 3.5rem; --ds-h2-size: 2.5rem; --ds-chapter-y: 160px; --ds-bridge-y: 160px; }
+  .ds { --ds-display-size: 6rem; --ds-statement-size: 3.5rem; --ds-h2-size: 2.5rem; --ds-chapter-y: 160px; --ds-bridge-y: 160px; }
 }

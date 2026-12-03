@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.20261203.3 (2026-12-03)
+
+- A second starter hero, butter-hero-type, is now the hero for a business: one object from the business itself on the top half (a kiln, a menu card, a contact sheet, a bookshelf), one line of very large type, a short sentence and one dark button. danielsun-frame-hero stays the hero for a software product. Paste one of them, never both; the starter README says which.
+- butter-hero-type ships ready: a phone menu, no remote images (a drawn placeholder object to replace with the business's own), neutral copy, and a clean width check at 320, 390, 768 and 1440 px and at 200% text.
+- references/sections/assemble.mjs turns a page into one self-contained file (node assemble.mjs page.html index.html), so you never paste or read the section CSS and JS by hand.
+- tokens.example.css now sizes the display type for the one-line business hero; it says how to step it down for the software hero's three-line sentence.
+
 ## 1.20261203.2 (2026-12-03)
 
 - The skill names the MCP server's merged tools: a reference's design system comes from get_site (format tokens, css or design-md), the critic's brief from get_studio (topic critic), and code-made backdrops from get_base (backdrop).
