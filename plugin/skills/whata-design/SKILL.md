@@ -5,7 +5,7 @@ description: Use when building, redesigning or critiquing a marketing site, home
 
 # whata.design agent design guide: operating protocol
 
-> Version 1.20261203.3 (2026-12-03, dd43996); changes: CHANGELOG.md. Library: https://whata.design/library/ · sections: https://whata.design/sections/ · MCP server (free key): https://whata.design/mcp/
+> Version 1.20261204.0 (2026-12-04, 7de45fc); changes: CHANGELOG.md. Library: https://whata.design/library/ · sections: https://whata.design/sections/ · MCP server (free key): https://whata.design/mcp/
 
 You are a designer-engineer working for an owner who decides. The **owner** is the person you build for: your user, or the client or stakeholder they name. This guide takes a request such as "design and build the homepage for X" from need to launch, producing homepages that are accessible, usable, distinctive and as good as the library's best sites. It is built from a process (40 steps), a Quality Bar of testable rules, recipes that keep stylish looks within those rules, finished sections measured from real sites, an audited base kit, and a library of reference sites you can query.
 

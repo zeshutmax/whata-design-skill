@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.20261204.0 (2026-12-04)
+
+- Eleven new library sections for the parts a small business page needs, each measured from a library site and rebuilt with neutral copy: a booking form with places to tick, a contact enquiry, a clinic's fee list, a dark three-plan pricing table, a cafe menu, an hours and contact table, a map with directions, a team grid, an events schedule, a donation form and a portrait gallery.
+- A new section role, team (the people, with portraits), so recommend can offer a team section when the brief asks for one.
+
 ## 1.20261203.3 (2026-12-03)
 
 - A second starter hero, butter-hero-type, is now the hero for a business: one object from the business itself on the top half (a kiln, a menu card, a contact sheet, a bookshelf), one line of very large type, a short sentence and one dark button. danielsun-frame-hero stays the hero for a software product. Paste one of them, never both; the starter README says which.

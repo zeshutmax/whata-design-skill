@@ -7,7 +7,7 @@ a Quality Bar of testable rules, recipes that keep bold styles accessible, and n
 
 - What it is and how it works: https://whata.design/skill/
 - The library it is built on: https://whata.design/library/
-- Version: 2026-12-03 (dd43996)
+- Version: 2026-12-04 (7de45fc)
 
 ## Install
 

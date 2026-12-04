@@ -199,3 +199,262 @@
 
 /* ── unconfirmed facts (protocol 3.2): the visible marker, with one legend on the page; the same as the base kit's ── */
 .assumed { border-bottom: 2px dotted currentColor; padding-bottom: 1px; }
+
+/* ── tengile-plan-stay ── */
+/* ── tengile-plan-stay (2026-12-04): the full-width fitted title, the two columns (fields 1–6, sticky summary 9–12 of 12),
+   the picture cards, the panels, the counters and the full-width Enquire bar are the section's geometry and stay. Its paint
+   and type come from the system: the title takes the display role's family, weight and colour (its size stays fitted to the
+   container: it is an SVG that fills the width, as on the source); the group headings take the h3 role, the lodge names
+   the h3 role too; field labels, counter labels and the summary's values the field-label and body roles; descriptions and
+   the summary's terms the small role; fields the surface fill in a strong-line box; a ticked card and the Enquire bar the
+   primary role. ── */
+.ds .tp { --tp-ground: var(--ds-ground); --tp-fill: var(--ds-surface); --tp-stone: var(--ds-surface-dim); --tp-ink: var(--ds-ink);
+  --tp-olive: var(--ds-primary, var(--ds-ink)); --tp-olive-deep: var(--ds-primary-hover, var(--ds-ink-hover)); --tp-on-olive: var(--ds-on-primary, var(--ds-on-ink));
+  --tp-muted: var(--ds-muted); --tp-edge: var(--ds-line-strong); --tp-serif: var(--ds-font-sans); --tp-sans: var(--ds-font-sans);
+  background: var(--ds-ground); color: var(--ds-ink); padding-inline: var(--ds-edge); padding-bottom: var(--ds-section-y); letter-spacing: 0; }
+.ds .tp-hero { padding-top: var(--ds-chapter-y); }
+.ds .tp-title-svg text { font-family: var(--ds-font-sans); font-weight: var(--ds-display-weight); font-variation-settings: normal; fill: var(--ds-ink); }
+.ds :is(.tp-legend, .tp-name) { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h3-weight); font-size: var(--ds-h3-size); line-height: var(--ds-h3-lh); letter-spacing: var(--ds-h3-track); font-variation-settings: normal; }
+.ds .tp-legend { max-width: 560px; color: var(--ds-ink); }
+.ds :is(.tp-label, .tp-date label, .tp-counter-label, .tp-list-title) { font: 500 var(--ds-body-size)/1.4 var(--ds-font-sans); letter-spacing: 0; color: var(--ds-ink); }
+.ds :is(.tp-radio, .tp-box, .tp-details dd, .tp-input, .tp-date input, .tp-count) { font-family: var(--ds-font-sans); font-size: var(--ds-body-size); letter-spacing: 0; }
+.ds :is(.tp-counter-desc, .tp-details dt, .tp-status) { font-family: var(--ds-font-sans); font-size: var(--ds-small-size); line-height: var(--ds-small-lh); color: var(--ds-muted); }
+.ds .tp-input { height: var(--ds-control-h); border: 1px solid var(--ds-line-strong); border-radius: var(--ds-r-control); background-color: var(--ds-surface); }
+.ds .tp-textarea { height: auto; }
+.ds .tp-input:focus { border-color: var(--ds-ink); }
+.ds :is(.tp-card-in, .tp-panel, .tp-summary, .tp-chosen li) { border-radius: var(--ds-r-media); }
+.ds :is(.tp-media) { border-radius: var(--ds-r-control); background: var(--ds-surface-dim); }
+.ds .tp-submit { min-height: var(--ds-control-h); border-radius: var(--ds-r-control); background: var(--ds-primary, var(--ds-ink)); color: var(--ds-on-primary, var(--ds-on-ink)); font: 500 var(--ds-button-size)/1 var(--ds-font-sans); letter-spacing: 0; font-variation-settings: normal; }
+.ds .tp-submit:hover { background: var(--ds-primary-hover, var(--ds-ink-hover)); }
+.ds .tp-rates { color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; }
+.ds .tp :focus-visible, .ds .tp-check:focus-visible + .tp-card-in { outline: 2px solid var(--ds-ink); outline-offset: 4px; }
+
+/* ── qpsychology-enquiry ── */
+/* ── qpsychology-enquiry (2026-12-04): the large serif heading takes the section h2 role, "Online Enquiry" the h3 role,
+   the lead the lead role, the contact lines and places the body role (their bold words 600 in ink), the card's intro
+   and the required note the small role. The field labels take the field-label role (body size, sans 500, ink) and
+   keep their lift; the fields keep the source's underline (its geometry), drawn in the strong line. The card is the
+   surface with the media radius; the outline pill submit is the secondary button; the three rules are the strong line.
+   The section's own slot variables take the system's values, so no source green or cream is left over ── */
+.ds .qe { --qe-ink: var(--ds-ink); --qe-ground: var(--ds-ground); --qe-card: var(--ds-surface); --qe-hint: var(--ds-ink); background: var(--ds-ground); color: var(--ds-ink); letter-spacing: 0; }
+.ds .qe-h2 { padding-top: 0; font-family: var(--ds-font-sans); font-style: normal; font-variation-settings: normal; font-weight: var(--ds-h2-weight); font-size: var(--ds-h2-size); line-height: var(--ds-h2-lh); letter-spacing: var(--ds-h2-track); color: var(--ds-ink); }
+.ds .qe-h3 { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h3-weight); font-size: var(--ds-h3-size); line-height: var(--ds-h3-lh); letter-spacing: var(--ds-h3-track); color: var(--ds-ink); }
+.ds .qe-lead { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-lead-size); line-height: var(--ds-lead-lh); letter-spacing: 0; color: var(--ds-muted); }
+.ds :is(.qe-lines, .qe-place, .qe-places-h) { font-family: var(--ds-font-sans); font-style: normal; font-size: var(--ds-body-size); line-height: var(--ds-body-lh); letter-spacing: 0; color: var(--ds-ink); }
+.ds :is(.qe-lines b, .qe-places-h) { font-weight: 600; }
+.ds :is(.qe-intro, .qe-req) { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-small-size); line-height: var(--ds-small-lh); color: var(--ds-muted); }
+.ds .qe-label { font: 500 var(--ds-body-size)/1.6 var(--ds-font-sans); letter-spacing: 0; text-transform: none; color: var(--ds-ink); }
+.ds .qe-input { font-family: var(--ds-font-sans); font-size: var(--ds-body-size); color: var(--ds-ink); border-bottom-color: var(--ds-line-strong); }
+.ds .qe-input:focus { border-bottom-color: var(--ds-ink); }
+.ds .qe-rule { background: var(--ds-line-strong); }
+.ds .qe-card { background: var(--ds-surface); border-radius: var(--ds-r-media); }
+.ds .qe-arrow { border-color: var(--ds-line-strong); color: var(--ds-ink); }
+.ds :is(.qe-place:hover, .qe-place:focus-visible) .qe-arrow { border-color: var(--ds-ink); background: var(--ds-ink); color: var(--ds-on-ink); }
+.ds .qe-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--ds-control-h); padding: 0 18px; border: 1px solid var(--ds-line-strong); border-radius: var(--ds-r-control); background: transparent; color: var(--ds-ink); font: 500 var(--ds-button-size)/1 var(--ds-font-sans); letter-spacing: 0; text-transform: none; }
+.ds .qe-btn:hover { border-color: var(--ds-ink); background: var(--ds-surface); color: var(--ds-ink); }
+.ds .qe-card .qe-btn:hover { background: var(--ds-ground); }
+.ds .qe-link { color: var(--ds-ink); }
+.ds .qe { padding-inline: var(--ds-edge); padding-block: var(--ds-section-y); }
+
+/* ── qpsychology-fees ── */
+/* ── qpsychology-fees (2026-12-04): the sticky heading takes the section h2 role, each row's name the h3 role, the answers
+   the body role, the table's column heads the label role and its service names body 600 in ink. The row rules are the
+   strong line (they are the accordion's structure), the table's rules the hairline. The plus is ink. The section's own
+   slot variables take the system's values, so a rule the role map does not reach never shows the source's green ── */
+.ds .qf { --qf-ink: var(--ds-ink); --qf-ground: var(--ds-ground); --qf-hair: var(--ds-line); background: var(--ds-ground); color: var(--ds-ink); }
+.ds .qf-h2 { padding-top: 0; font-family: var(--ds-font-sans); font-style: normal; font-variation-settings: normal; font-weight: var(--ds-h2-weight); font-size: var(--ds-h2-size); line-height: var(--ds-h2-lh); letter-spacing: var(--ds-h2-track); color: var(--ds-ink); }
+.ds .qf-name { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h3-weight); font-size: var(--ds-h3-size); line-height: var(--ds-h3-lh); letter-spacing: var(--ds-h3-track); color: var(--ds-ink); }
+.ds :is(.qf-a p, .qf-a li, .qf-table tbody td, .qf-table tbody th) { font-family: var(--ds-font-sans); font-style: normal; font-size: var(--ds-body-size); line-height: var(--ds-body-lh); letter-spacing: 0; color: var(--ds-ink); }
+.ds .qf-a strong, .ds .qf-table tbody th { font-weight: 600; }
+.ds .qf-table tr.qf-note td { color: var(--ds-muted); }
+.ds .qf-table thead th { font-family: var(--ds-font-mono); font-style: normal; font-weight: 400; font-size: var(--ds-label-size); line-height: 1.4; letter-spacing: var(--ds-label-track); text-transform: uppercase; color: var(--ds-subtle); }
+.ds .qf-rule { background: var(--ds-line-strong); }
+.ds .qf-table tr { border-bottom-color: var(--ds-line); }
+.ds .qf-icon::before, .ds .qf-icon::after { background: var(--ds-ink); }
+.ds .qf-a a { color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; }
+.ds .qf-q:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 4px; border-radius: var(--ds-r-control); }
+.ds .qf { padding-inline: var(--ds-edge); padding-block: var(--ds-section-y); }
+
+/* ── monte-menu-list ── */
+/* ── monte-menu-list (2026-12-04): the centred title over a hairline, the serif intro and the two-column priced list keep
+   their geometry; type and paint come from the system. The title and the group heading take the h2 role, the
+   sub-headings the h3 role, the intro the lead role, the note, descriptions and add-on notes the small role. Item names
+   and prices are body text in ink at a heavier weight; names keep their capitals (the section's motif). ── */
+.ds .mm { --mm-ground: var(--ds-ground); --mm-ink: var(--ds-ink); --mm-line: var(--ds-line); background: var(--ds-ground); color: var(--ds-ink); padding-inline: var(--ds-edge); padding-block: var(--ds-section-y); }
+.ds .mm-in { max-width: none; padding-inline: 0; }
+.ds :is(.mm-title, .mm-group-title) { font-family: var(--ds-font-sans); font-style: normal; font-variation-settings: normal; font-weight: var(--ds-h2-weight); font-size: var(--ds-h2-size); line-height: var(--ds-h2-lh); letter-spacing: var(--ds-h2-track); color: var(--ds-ink); transform: none; }
+.ds .mm-sub { font-family: var(--ds-font-sans); font-style: normal; font-variation-settings: normal; font-weight: var(--ds-h3-weight); font-size: var(--ds-h3-size); line-height: var(--ds-h3-lh); letter-spacing: var(--ds-h3-track); color: var(--ds-ink); }
+.ds .mm-lead { font-family: var(--ds-font-sans); font-style: normal; font-variation-settings: normal; font-weight: 400; font-size: var(--ds-lead-size); line-height: var(--ds-lead-lh); letter-spacing: 0; color: var(--ds-muted); }
+.ds :is(.mm-note, .mm-desc, .mm-add) { font-family: var(--ds-font-sans); font-weight: 400; font-size: var(--ds-small-size); line-height: var(--ds-small-lh); letter-spacing: 0; color: var(--ds-muted); }
+.ds :is(.mm-name, .mm-price) { font-family: var(--ds-font-sans); font-style: normal; font-weight: 600; font-size: var(--ds-body-size); line-height: var(--ds-body-lh); color: var(--ds-ink); }
+.ds .mm-name { letter-spacing: .02em; }
+.ds .mm-price { letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.ds .mm-rule { border-top-color: var(--ds-line); }
+
+/* ── monte-info-table ── */
+/* ── monte-info-table (2026-12-04): the top hairline, the intro on the left half and the hairline rows on the right third
+   keep their geometry; type and paint come from the system. The intro takes the lead role (in ink: it is the section's
+   only paragraph), the labels the small role in muted ink, the values the body role, the links the in-text link role. ── */
+.ds .mi { --mi-ground: var(--ds-ground); --mi-ink: var(--ds-ink); --mi-label: var(--ds-muted); --mi-line: var(--ds-line); --mi-hair: var(--ds-line); --mi-under: var(--ds-line-strong); background: var(--ds-ground); color: var(--ds-ink); padding-inline: var(--ds-edge); padding-block: var(--ds-section-y); }
+.ds .mi-in { max-width: none; padding-inline: 0; }
+.ds .mi-intro { font-family: var(--ds-font-sans); font-style: normal; font-variation-settings: normal; font-weight: 400; font-size: var(--ds-lead-size); line-height: var(--ds-lead-lh); letter-spacing: 0; color: var(--ds-ink); }
+.ds .mi-label { font-family: var(--ds-font-sans); font-weight: 400; font-size: var(--ds-small-size); line-height: var(--ds-small-lh); letter-spacing: 0; color: var(--ds-muted); }
+.ds .mi-value { font-family: var(--ds-font-sans); font-weight: 400; font-size: var(--ds-body-size); line-height: var(--ds-body-lh); letter-spacing: 0; color: var(--ds-ink); }
+.ds .mi-value a { color: var(--ds-ink); text-decoration-color: var(--ds-line-strong); text-underline-offset: 3px; }
+.ds .mi-value a:hover { text-decoration-color: var(--ds-ink); }
+
+/* ── blanchette-getting-here ── */
+/* ── blanchette-getting-here (2026-12-04): the framed map beside the text, the 24 px text column, the address and hours
+   side by side and the hover flower are the section's geometry and stay. Its paint and type come from the system: the
+   serif heading takes the h2 role, the intro the lead role, the address, hours and notes the body role, the booking small
+   print the small role, the labels the label role (column heads), the email the in-text link role, Book a table the
+   primary role and the map's Open in Maps label the secondary role on a ground fill (it sits on a picture). The drawn map
+   takes the system's grounds, its roads a step of the strong line, its square the accent tint and its pin the accent ── */
+.ds .bg-here { --bg-green: var(--ds-ink); --bg-ink: var(--ds-ink); --bg-link: var(--ds-ink); --bg-hover: var(--ds-surface);
+  --bg-m-ground: var(--ds-surface); --bg-m-block: var(--ds-surface-dim); --bg-m-minor: var(--ds-ground);
+  --bg-m-major: color-mix(in srgb, var(--ds-line-strong) 50%, var(--ds-surface)); --bg-m-park: var(--ds-accent-tint);
+  --bg-pin: var(--ds-accent); --bg-pin-dot: var(--ds-ink); --bg-petal: var(--ds-accent); --bg-ring: var(--ds-accent-tint);
+  background: var(--ds-ground); color: var(--ds-ink); padding-inline: var(--ds-edge); padding-block: var(--ds-section-y); }
+.ds .bg-inner { max-width: var(--ds-container); padding: 0; }
+.ds .bg-h2 { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h2-weight); font-size: var(--ds-h2-size); line-height: var(--ds-h2-lh); letter-spacing: var(--ds-h2-track); color: var(--ds-ink); }
+.ds .bg-intro { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-lead-size); line-height: var(--ds-lead-lh); letter-spacing: 0; color: var(--ds-muted); }
+.ds .bg-p { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-body-size); line-height: var(--ds-body-lh); color: var(--ds-ink); }
+.ds .bg-note { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-small-size); line-height: var(--ds-small-lh); color: var(--ds-muted); }
+.ds :is(.bg-eyebrow, .bg-label) { font-family: var(--ds-font-mono); font-style: normal; font-weight: 400; font-size: var(--ds-label-size); line-height: 1.4; letter-spacing: var(--ds-label-track); text-transform: uppercase; color: var(--ds-subtle); }
+.ds .bg-link { font-weight: inherit; color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; }
+.ds .bg-map { border-color: var(--ds-ink); border-radius: var(--ds-r-media); }
+.ds .bg-btn { display: inline-flex; align-items: center; min-height: var(--ds-control-h); padding: 0 20px; border: 0; border-radius: var(--ds-r-control); background: var(--ds-primary, var(--ds-ink)); color: var(--ds-on-primary, var(--ds-on-ink)); font: 500 var(--ds-button-size)/1 var(--ds-font-sans); letter-spacing: 0; text-transform: none; }
+.ds .bg-btn:hover { background: var(--ds-primary-hover, var(--ds-ink-hover)); }
+.ds .bg-maplabel { min-height: var(--ds-control-h); padding: 0 18px 0 14px; border: 1px solid var(--ds-line-strong); border-radius: var(--ds-r-control); background: var(--ds-ground); box-shadow: none; color: var(--ds-ink); font: 500 var(--ds-button-size)/1 var(--ds-font-sans); letter-spacing: 0; text-transform: none; }
+.ds .bg-map:hover .bg-maplabel { border-color: var(--ds-ink); background: var(--ds-surface); }
+.ds .bg-here :is(.bg-map, .bg-btn, .bg-link):focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 4px; }
+
+/* ── raycast-plans ── */
+/* ── raycast-plans (2026-12-04): the switch, the joined table, the raised middle plan, the pickers and the checked lists
+   are the section's geometry and stay; paint and type come from the system. The section's own variables take the
+   system's colours, so a rule the map does not reach (a hairline, the strike, a hover) never shows the source's greys.
+   The table is the surface, the highlighted plan a step dimmer with a plain hairline (never a gradient or glow edge);
+   plan names take the h3 role (one h3 style, so the middle plan's 24 px name joins the others), descriptions and details
+   the small role, feature titles the body role, the price the h2 size as a figure, the unit and yearly line the label
+   role. The highlighted plan's button is the primary, the others the secondary. Both segmented controls show the
+   picked option as ink with on-ink text, like danielsun-frame-hero's tabs. The drawn backdrop bands take the accent. ── */
+.ds .rp { --rp-bg: var(--ds-ground); --rp-ink: var(--ds-ink); --rp-muted: var(--ds-muted); --rp-was: var(--ds-muted); --rp-line: var(--ds-line); --rp-line-soft: var(--ds-line);
+  --rp-table: var(--ds-surface); --rp-hi: var(--ds-surface-dim); --rp-tint: var(--ds-surface); --rp-new: var(--ds-ink);
+  --rp-sans: var(--ds-font-sans); --rp-mono: var(--ds-font-mono); background: var(--ds-ground); color: var(--ds-ink); padding-inline: var(--ds-gutter); padding-bottom: var(--ds-section-y); }
+.ds .rp-table { max-width: var(--ds-container); border-color: var(--ds-line); border-radius: var(--ds-r-media); }
+.ds .rp-plan--pick, .ds .rp-plan--free, .ds .rp-plan--team { border-radius: var(--ds-r-media); box-shadow: none; }
+@media (min-width: 1064px) { .ds .rp-plan--free, .ds .rp-plan--team { border-radius: 0; } }
+@media (min-width: 720px) and (max-width: 1063px) { .ds .rp-plan--team { border-radius: 0 var(--ds-r-media) var(--ds-r-media) 0; } }
+.ds .rp-name { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h3-weight); font-size: var(--ds-h3-size); line-height: var(--ds-h3-lh); letter-spacing: var(--ds-h3-track); color: var(--ds-ink); }
+.ds :is(.rp-desc, .rp-plan--pick .rp-desc, .rp-feat-d, .rp-note) { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-small-size); line-height: var(--ds-small-lh); letter-spacing: 0; color: var(--ds-muted); }
+.ds .rp-feat { font-family: var(--ds-font-sans); font-weight: 400; font-size: var(--ds-body-size); line-height: var(--ds-body-lh); letter-spacing: 0; color: var(--ds-ink); }
+.ds .rp-feat > .rp-ic { margin-top: calc((var(--ds-body-size) * var(--ds-body-lh) - 16px) / 2); }
+.ds .rp-feat--more { color: var(--ds-muted); }
+.ds .rp-amount { font-family: var(--ds-font-sans); font-weight: var(--ds-h2-weight); font-size: var(--ds-h2-size); line-height: 1; letter-spacing: var(--ds-h2-track); color: var(--ds-ink); }
+.ds :is(.rp-unit, .rp-annual) { font-family: var(--ds-font-mono); font-weight: 400; font-size: var(--ds-label-size); line-height: 1.4; letter-spacing: var(--ds-label-track); text-transform: uppercase; color: var(--ds-subtle); }
+.ds .rp-unit { margin-bottom: .2em; }
+.ds .rp-annual { height: auto; min-height: 24px; }
+.ds .rp-was { color: var(--ds-subtle); }
+.ds .rp-new { padding: 0 6px; border-color: var(--ds-line); border-radius: var(--ds-r-pill); background: var(--ds-surface); color: var(--ds-ink); font: 400 var(--ds-label-size)/1.4 var(--ds-font-mono); letter-spacing: var(--ds-label-track); text-transform: uppercase; }
+.ds .rp-off { border-radius: var(--ds-r-pill); background: var(--ds-ground); color: var(--ds-ink); font: 400 var(--ds-label-size)/1 var(--ds-font-mono); letter-spacing: var(--ds-label-track); text-transform: uppercase; }
+.ds :is(.rp-switch, .rp-tiers) { border-color: var(--ds-line-strong); border-radius: var(--ds-r-pill); background: var(--ds-surface); box-shadow: none; }
+.ds :is(.rp-period, .rp-tier) { border-radius: var(--ds-r-pill); font: 500 var(--ds-body-size)/1.25 var(--ds-font-sans); letter-spacing: 0; color: var(--ds-muted); }
+.ds :is(.rp-period, .rp-tier):hover { color: var(--ds-ink); }
+.ds .rp-thumb { border-radius: var(--ds-r-pill); background: var(--ds-ink); }
+.ds .rp-period:has(:checked), .ds .rp-tier:has(:checked) { color: var(--ds-on-ink); }
+.ds .rp-tier:has(:checked) { background: var(--ds-ink); box-shadow: none; }
+.ds :is(.rp-period, .rp-tier):has(.rp-radio:focus-visible) { outline: 2px solid var(--ds-ink); outline-offset: 4px; }
+.ds .rp-tiers { height: auto; min-height: 40px; }
+.ds .rp-tier { height: auto; min-height: 30px; }
+.ds .rp-btn--light { min-height: var(--ds-control-h); padding: 0 20px; border: 0; border-radius: var(--ds-r-control); background: var(--ds-primary, var(--ds-ink)); box-shadow: none; color: var(--ds-on-primary, var(--ds-on-ink)); font: 500 var(--ds-button-size)/1 var(--ds-font-sans); letter-spacing: 0; text-transform: none; }
+.ds .rp-btn--light:hover { background: var(--ds-primary-hover, var(--ds-ink-hover)); }
+.ds .rp-btn--dark { min-height: var(--ds-control-h); padding: 0 18px; border: 1px solid var(--ds-line-strong); border-radius: var(--ds-r-control); background: transparent; box-shadow: none; color: var(--ds-ink); font: 500 var(--ds-button-size)/1 var(--ds-font-sans); letter-spacing: 0; text-transform: none; }
+.ds .rp-btn--dark:hover { border-color: var(--ds-ink); background: var(--ds-surface); box-shadow: none; }
+.ds :is(.rp-link, .rp-compare) { font-family: var(--ds-font-sans); font-size: var(--ds-body-size); line-height: var(--ds-body-lh); letter-spacing: 0; color: var(--ds-ink); }
+.ds .rp-compare { color: var(--ds-muted); }
+.ds .rp-compare:hover { color: var(--ds-ink); }
+.ds .rp-rosette { filter: none; }
+.ds .rp-rosette path { stroke: var(--ds-accent); }
+.ds .rp-art linearGradient stop { stop-color: var(--ds-accent); }
+.ds .rp-art linearGradient stop:first-child, .ds .rp-art linearGradient stop:last-child { stop-color: color-mix(in srgb, var(--ds-accent) 45%, var(--ds-ground)); }
+
+/* ── wilsonharle-people ── */
+/* ── wilsonharle-people (team grid, 2026-12-04): the four-tile office backdrop, the head in half the width, the
+   three-up grid of 300 px portraits and the name and role set inside each picture keep their geometry. The label takes
+   the label role, the intro the h2 role (it is the section's large text; the h2 tag carries the short label), the name
+   the h3 role and the role line the small role. The name and role always sit on the scrim, which is drawn in the dark
+   tile colour, so they take the on-ink colour (the pairing butter's dark cards use), never the ink. The backdrop stays
+   as a motif at one faint strength on every tile, so ink text keeps its contrast on a light ground ── */
+.ds .wp { --wp-ground: var(--ds-ground); --wp-cream: var(--ds-on-ink); --wp-label: var(--ds-subtle); background: var(--ds-ground); color: var(--ds-ink); }
+.ds .wp-label { font-family: var(--ds-font-mono); font-style: normal; font-weight: 400; font-size: var(--ds-label-size); line-height: 1.4; letter-spacing: var(--ds-label-track); text-transform: uppercase; color: var(--ds-subtle); }
+.ds .wp-intro { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h2-weight); font-size: var(--ds-h2-size); line-height: var(--ds-h2-lh); letter-spacing: var(--ds-h2-track); color: var(--ds-ink); }
+.ds .wp-name { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h3-weight); font-size: var(--ds-h3-size); line-height: var(--ds-h3-lh); letter-spacing: var(--ds-h3-track); color: var(--ds-on-ink); }
+.ds .wp-role { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-small-size); line-height: var(--ds-small-lh); color: var(--ds-on-ink); }
+.ds .wp-bg span, .ds .wp-bg .wp-bg-2 { opacity: .1; }
+.ds .wp-pic, .ds .wp-item::after, .ds .wp-link::after { border-radius: var(--ds-r-media); }
+.ds .wp-pic { background: var(--ds-surface-dim); }
+.ds .wp-item::after { background: radial-gradient(420px 200px at 0 0, color-mix(in srgb, var(--ds-dark) 80%, transparent) 0%, color-mix(in srgb, var(--ds-dark) 65%, transparent) 60%, transparent 100%); }
+.ds .wp-link:focus-visible::after { outline: 2px solid var(--ds-ink); outline-offset: 4px; }
+.ds .wp { padding: var(--ds-section-y) var(--ds-edge); }
+.ds .wp-inner { max-width: none; }
+.ds .wp-label { margin-bottom: 32px; }
+.ds .wp-grid { margin-top: var(--ds-section-y); }
+
+/* ── moxie-schedule ── */
+/* ── moxie-schedule (2026-12-04): the rows, rules and three columns are the section's geometry and stay. The heading takes
+   the section h2 role; each event title the h3 role (the source's condensed caps face is its rebuild look only, one h3
+   style per page); the kind and the date and time the label role (a category and a date are short information labels);
+   the line the body role and the place the small role. The band is the ground; the two thick rules (under the heading,
+   under the list) are ink, the thin rules between rows the strong line. ── */
+.ds .ms { --ms-bg: var(--ds-ground); --ms-ink: var(--ds-ink); --ms-dim: var(--ds-muted); background: var(--ds-ground); color: var(--ds-ink); padding-block: var(--ds-section-y); padding-inline: var(--ds-edge); }
+.ds .ms-inner { max-width: var(--ds-container); }
+.ds .ms-h2 { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h2-weight); font-size: var(--ds-h2-size); line-height: var(--ds-h2-lh); letter-spacing: var(--ds-h2-track); color: var(--ds-ink); }
+/* the condensed caps title is this section's motif (never subtract the style): it keeps its face, width and capitals and
+   takes only the h2 size and the ink from the system */
+.ds .ms-title { font-style: normal; font-weight: 400; font-size: var(--ds-h2-size); line-height: .9; letter-spacing: 0; text-transform: uppercase; color: var(--ds-ink); }
+.ds :is(.ms-kind, .ms-when) { font-family: var(--ds-font-mono); font-style: normal; font-weight: 400; font-size: var(--ds-label-size); line-height: 1.4; letter-spacing: var(--ds-label-track); text-transform: uppercase; color: var(--ds-subtle); }
+.ds .ms-line { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-body-size); line-height: var(--ds-body-lh); letter-spacing: 0; color: var(--ds-ink); }
+.ds .ms-place { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-small-size); line-height: var(--ds-small-lh); letter-spacing: 0; color: var(--ds-muted); }
+.ds :is(.ms-h2, .ms-list) { border-color: var(--ds-ink); }
+.ds .ms-item + .ms-item { border-top-color: var(--ds-line-strong); }
+.ds .ms-title a:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 4px; border-radius: var(--ds-r-control); }
+
+/* ── radiatinghope-donate ── */
+/* ── radiatinghope-donate (2026-12-04): the photo band keeps its dark ground and its white headlines (the on-ink colour over
+   the darkened photo); the card is the ground, the form box a hairline frame, every choice tile the surface fill with
+   the field-label type, the chosen tile the accent tint inside a full ink border (never a side bar), the fields full
+   boxes in the strong line and Continue the primary role ── */
+.ds .rd { background: var(--ds-dark); font-family: var(--ds-font-sans); }
+.ds :is(.rd-h2, .rd-close) { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h2-weight); font-size: var(--ds-h2-size); line-height: var(--ds-h2-lh); letter-spacing: var(--ds-h2-track); color: var(--ds-on-ink); }
+.ds .rd-card { background: var(--ds-ground); border-radius: var(--ds-r-media); color: var(--ds-ink); }
+.ds .rd-lead { font-family: var(--ds-font-sans); font-style: normal; font-weight: 400; font-size: var(--ds-lead-size); line-height: var(--ds-lead-lh); letter-spacing: 0; color: var(--ds-ink); }
+.ds .rd-form { background: var(--ds-ground); border-color: var(--ds-line); border-radius: var(--ds-r-media); color: var(--ds-ink); font-family: var(--ds-font-sans); }
+.ds .rd-choose { font-family: var(--ds-font-sans); font-style: normal; font-weight: var(--ds-h3-weight); font-size: var(--ds-h3-size); line-height: var(--ds-h3-lh); letter-spacing: var(--ds-h3-track); color: var(--ds-ink); }
+.ds .rd-shield { color: var(--ds-accent); }
+.ds .rd-freq { background: var(--ds-surface); border-radius: var(--ds-r-control); }
+.ds :is(.rd-seg, .rd-tile) { min-height: var(--ds-control-h); border-color: var(--ds-surface); border-radius: var(--ds-r-control); background: var(--ds-surface); color: var(--ds-ink); font: 500 var(--ds-body-size)/1.4 var(--ds-font-sans); letter-spacing: 0; }
+.ds :is(.rd-seg, .rd-tile):hover { border-color: var(--ds-surface-dim); background: var(--ds-surface-dim); }
+.ds :is(.rd-seg, .rd-tile):has(input:checked) { border-color: var(--ds-ink); background: var(--ds-accent-tint); box-shadow: none; }
+.ds :is(.rd-seg, .rd-tile, .rd-money):has(input:focus-visible) { outline: 2px solid var(--ds-ink); outline-offset: 4px; }
+.ds :is(.rd-cur, .rd-other-word, .rd-code) { font-family: var(--ds-font-sans); font-weight: 500; font-size: var(--ds-body-size); color: var(--ds-muted); }
+.ds :is(.rd-label, .rd-check) { font: 500 var(--ds-body-size)/1.4 var(--ds-font-sans); letter-spacing: 0; text-transform: none; color: var(--ds-ink); }
+.ds .rd-opt { color: var(--ds-muted); font-weight: 400; }
+.ds :is(.rd-input, .rd-textarea, .rd-money) { border-color: var(--ds-line-strong); border-radius: var(--ds-r-control); background: var(--ds-ground); color: var(--ds-ink); font-family: var(--ds-font-sans); font-size: var(--ds-body-size); }
+.ds :is(.rd-input, .rd-money) { height: var(--ds-control-h); }
+.ds .rd-money input { color: var(--ds-ink); font: 500 var(--ds-body-size)/1.4 var(--ds-font-sans); }
+.ds :is(.rd-input, .rd-textarea)::placeholder { color: var(--ds-muted); }
+.ds .rd-check input { border-color: var(--ds-line-strong); border-radius: calc(var(--ds-r-control) / 2); background-color: var(--ds-ground); }
+.ds .rd-check input:checked { border-color: var(--ds-ink); background-color: var(--ds-ink); }
+.ds .rd-btn { min-height: var(--ds-control-h); padding: 0 20px; border: 0; border-radius: var(--ds-r-control); background: var(--ds-primary, var(--ds-ink)); color: var(--ds-on-primary, var(--ds-on-ink)); font: 500 var(--ds-button-size)/1 var(--ds-font-sans); letter-spacing: 0; text-transform: none; box-shadow: none; }
+.ds .rd-btn:hover { background: var(--ds-primary-hover, var(--ds-ink-hover)); }
+.ds .rd-status { font: 400 var(--ds-body-size)/var(--ds-body-lh) var(--ds-font-sans); color: var(--ds-ink); }
+
+/* ── tessa-triptych ── */
+/* tessa-triptych (2026-12-04): a gallery with no text. The ground is the system's; each picture takes the media radius and
+   the dim surface while it loads; the dots are the ground with a strong-line ring, the current one ink; focus is the
+   system's ink ring (`.ds :focus-visible`). The 10 px gutters and the picture ratio are geometry and stay. */
+.ds .tt { background: var(--ds-ground); color: var(--ds-ink); }
+.ds :is(.tt-slide, .tt-next) { border-radius: var(--ds-r-media); }
+.ds .tt-slide { background: var(--ds-surface-dim); }
+.ds .tt-dot::before { border-color: var(--ds-line-strong); background: var(--ds-ground); }
+.ds .tt-dot[aria-current="true"]::before { border-color: var(--ds-ink); background: var(--ds-ink); }
